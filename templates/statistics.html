@@ -1,0 +1,199 @@
+{% extends "base.html" %}
+
+{% block title %}Statistics - {{ university.name }}{% endblock %}
+
+{% block content %}
+<div class="container-fluid">
+    <!-- Header -->
+    <div class="row mb-5">
+        <div class="col-lg-8">
+            <h1 class="page-title">
+                <i class="fas fa-chart-pie"></i> Statistics
+            </h1>
+            <p class="page-subtitle">{{ university.name }}</p>
+        </div>
+        <div class="col-lg-4 text-lg-end">
+            <a href="/university/{{ university.id }}" class="btn btn-outline-secondary">
+                <i class="fas fa-arrow-left"></i> Back
+            </a>
+        </div>
+    </div>
+
+    {% if stats %}
+    <!-- Statistics Cards -->
+    <div class="row g-4 mb-5">
+        <div class="col-md-3">
+            <div class="stat-card">
+                <i class="fas fa-tasks fa-3x mb-3"></i>
+                <div class="stat-number">{{ stats.total_classes }}</div>
+                <div class="stat-label">Total Classes</div>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="stat-card" style="background: linear-gradient(135deg, #10b981, #059669);">
+                <i class="fas fa-check-circle fa-3x mb-3"></i>
+                <div class="stat-number">{{ stats.scheduled }}</div>
+                <div class="stat-label">Scheduled</div>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="stat-card" style="background: linear-gradient(135deg, #ef4444, #dc2626);">
+                <i class="fas fa-times-circle fa-3x mb-3"></i>
+                <div class="stat-number">{{ stats.failed }}</div>
+                <div class="stat-label">Failed</div>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="stat-card" style="background: linear-gradient(135deg, #f59e0b, #d97706);">
+                <i class="fas fa-bolt fa-3x mb-3"></i>
+                <div class="stat-number">{{ "%.2f"|format(stats.duration) }}s</div>
+                <div class="stat-label">Time Taken</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Completion Rate -->
+    <div class="row mb-5">
+        <div class="col-lg-6">
+            <div class="card">
+                <div class="card-header">
+                    <i class="fas fa-percentage"></i> Completion Rate
+                </div>
+                <div class="card-body text-center">
+                    <div style="font-size: 3.5rem; font-weight: bold; color: #1e3a5f; margin: 20px 0;">
+                        {{ "%.2f"|format(stats.completion_rate) }}%
+                    </div>
+                    <div class="progress mb-3" style="height: 25px;">
+                        <div class="progress-bar bg-success" role="progressbar" 
+                             style="width: {{ stats.completion_rate }}%" 
+                             aria-valuenow="{{ stats.completion_rate }}" 
+                             aria-valuemin="0" 
+                             aria-valuemax="100">
+                        </div>
+                    </div>
+                    <p class="text-muted">
+                        {{ stats.scheduled }} out of {{ stats.total_classes }} classes successfully scheduled
+                    </p>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-lg-6">
+            <div class="card">
+                <div class="card-header">
+                    <i class="fas fa-chart-doughnut"></i> Scheduling Summary
+                </div>
+                <div class="card-body">
+                    <canvas id="statsChart" style="max-height: 300px;"></canvas>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Details -->
+    <div class="row">
+        <div class="col-lg-12">
+            <div class="card">
+                <div class="card-header">
+                    <i class="fas fa-list"></i> Scheduling Details
+                </div>
+                <div class="card-body">
+                    <div class="table-responsive">
+                        <table class="table">
+                            <tr>
+                                <th>Metric</th>
+                                <th>Value</th>
+                                <th>Percentage</th>
+                            </tr>
+                            <tr>
+                                <td><strong>Total Classes to Schedule</strong></td>
+                                <td>{{ stats.total_classes }}</td>
+                                <td>100%</td>
+                            </tr>
+                            <tr style="background: #d4edda;">
+                                <td><strong>Successfully Scheduled</strong></td>
+                                <td>{{ stats.scheduled }}</td>
+                                <td>{{ "%.2f"|format((stats.scheduled / stats.total_classes) * 100) }}%</td>
+                            </tr>
+                            <tr style="background: #f8d7da;">
+                                <td><strong>Failed to Schedule</strong></td>
+                                <td>{{ stats.failed }}</td>
+                                <td>{{ "%.2f"|format((stats.failed / stats.total_classes) * 100) }}%</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Scheduling Time</strong></td>
+                                <td colspan="2">{{ "%.2f"|format(stats.duration) }} seconds</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Average Time per Class</strong></td>
+                                <td colspan="2">{{ "%.4f"|format(stats.duration / stats.total_classes) }} seconds</td>
+                            </tr>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Action Buttons -->
+    <div class="row mt-5 mb-5">
+        <div class="col-lg-12">
+            <div class="d-flex gap-2">
+                <a href="/schedule" class="btn btn-primary btn-lg">
+                    <i class="fas fa-redo"></i> Generate New Schedule
+                </a>
+                <a href="/university/{{ university.id }}" class="btn btn-success btn-lg">
+                    <i class="fas fa-calendar"></i> View Timetables
+                </a>
+            </div>
+        </div>
+    </div>
+
+    {% else %}
+    <div class="row">
+        <div class="col-lg-8 mx-auto">
+            <div class="card text-center py-5">
+                <div class="card-body">
+                    <i class="fas fa-inbox fa-5x text-muted mb-3" style="opacity: 0.3;"></i>
+                    <h5 class="card-title">No Scheduling Data Available</h5>
+                    <p class="card-text text-muted">Generate a timetable first to see statistics</p>
+                    <a href="/schedule" class="btn btn-primary btn-lg">
+                        <i class="fas fa-magic"></i> Generate Schedule
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+    {% endif %}
+</div>
+{% endblock %}
+
+{% block extra_js %}
+{% if stats %}
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.0.0/dist/chart.umd.min.js"></script>
+<script>
+    const ctx = document.getElementById('statsChart').getContext('2d');
+    const chart = new Chart(ctx, {
+        type: 'doughnut',
+        data: {
+            labels: ['Scheduled', 'Failed'],
+            datasets: [{
+                data: [{{ stats.scheduled }}, {{ stats.failed }}],
+                backgroundColor: ['#10b981', '#ef4444'],
+                borderColor: '#fff',
+                borderWidth: 2
+            }]
+        },
+        options: {
+            responsive: true,
+            maintainAspectRatio: true,
+            plugins: {
+                legend: {
+                    position: 'bottom'
+                }
+            }
+        }
+    });
+</script>
+{% endif %}
+{% endblock %}

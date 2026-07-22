@@ -1,0 +1,7 @@
+{
+  "permissions": {
+    "allow": [
+      "PowerShell(Start-Process -FilePath \"d:\\\\Spring 2026\\\\AI\\\\AI_Timetable_Scheduler\\\\.venv\\\\Scripts\\\\python.exe\" -ArgumentList \"app.py\" -WorkingDirectory \"d:\\\\Spring 2026\\\\AI\\\\AI_Timetable_Scheduler\" -WindowStyle Hidden)"
+    ]
+  }
+}

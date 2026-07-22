@@ -1,0 +1,17 @@
+{
+  "permissions": {
+    "allow": [
+      "PowerShell(Get-ChildItem -Path \"d:\\\\Spring 2026\\\\AI\\\\AI_Timetable_Scheduler\" -Recurse -Force | Select-Object FullName | ForEach-Object { $_.FullName.Replace\\(\"d:\\\\Spring 2026\\\\AI\\\\AI_Timetable_Scheduler\\\\\", \"\"\\) } | Sort-Object)",
+      "Bash(curl -s -o /dev/null -w \"%{http_code}\" http://localhost:5000)",
+      "PowerShell(Get-Process python -ErrorAction SilentlyContinue)",
+      "PowerShell(Stop-Process -Force)",
+      "PowerShell($result = Invoke-RestMethod -Uri \"http://localhost:5000/api/generate-schedule\" -Method POST -ContentType \"application/json\" -Body '{\"uni_id\":\"uni_004\"}'; Write-Output \"Scheduled: $\\($result.result.scheduled\\) | Total: $\\($result.result.total_classes\\) | Rate: $\\($result.result.completion_rate\\)%\")",
+      "PowerShell(cd \"d:\\\\Spring 2026\\\\AI\\\\AI_Timetable_Scheduler\"; $proc = Start-Process -FilePath \".\\\\.venv\\\\Scripts\\\\python.exe\" -ArgumentList \"app.py\" -PassThru -WindowStyle Minimized; Start-Sleep -Seconds 4; Write-Output \"PID: $\\($proc.Id\\)\")",
+      "PowerShell(Invoke-RestMethod -Uri \"http://localhost:5000/\" -UseBasicParsing)",
+      "PowerShell(Invoke-WebRequest -Uri \"http://localhost:5000/\" -UseBasicParsing)",
+      "PowerShell(try { $r = Invoke-WebRequest -Uri \"http://localhost:5000/\" -UseBasicParsing; Write-Output \"HTTP $\\($r.StatusCode\\)\" } catch { Write-Output \"Error: $_\" })",
+      "PowerShell(Start-Process \"http://localhost:5000\")",
+      "PowerShell(Get-Process python -ErrorAction SilentlyContinue | Stop-Process -Force; Start-Sleep -Seconds 1; cd \"d:\\\\Spring 2026\\\\AI\\\\AI_Timetable_Scheduler\"; Start-Process -FilePath \".\\\\.venv\\\\Scripts\\\\python.exe\" -ArgumentList \"app.py\" -WindowStyle Minimized; Start-Sleep -Seconds 4; try { $r = Invoke-WebRequest -Uri \"http://localhost:5000/\" -UseBasicParsing; Write-Output \"Server: HTTP $\\($r.StatusCode\\)\" } catch { Write-Output \"Error: $_\" })"
+    ]
+  }
+}

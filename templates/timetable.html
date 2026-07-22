@@ -1,0 +1,229 @@
+{% extends "base.html" %}
+
+{% block title %}Timetable - {{ section_code }}{% endblock %}
+
+{% block extra_css %}
+<style>
+    .timetable-grid {
+        display: grid;
+        grid-template-columns: auto repeat(5, 1fr);
+        gap: 1px;
+        background: #ddd;
+        padding: 1px;
+        border-radius: 10px;
+        overflow: hidden;
+    }
+
+    .timetable-cell {
+        background: #fff;
+        padding: 15px;
+        text-align: center;
+        min-height: 80px;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        border: 1px solid #ddd;
+    }
+
+    .timetable-header {
+        background: linear-gradient(90deg, #1e3a5f, #2d5a8c);
+        color: #fff;
+        font-weight: bold;
+        text-align: center;
+    }
+
+    .timetable-timeslot {
+        background: #f8f9fa;
+        font-weight: bold;
+        text-align: center;
+    }
+
+    .class-item {
+        background: linear-gradient(135deg, #3b82f6, #2d5a8c);
+        color: #fff;
+        border-radius: 8px;
+        padding: 10px;
+        margin: 5px 0;
+        font-size: 0.9rem;
+    }
+
+    .class-code {
+        font-weight: bold;
+        margin-bottom: 5px;
+    }
+
+    .class-teacher {
+        font-size: 0.85rem;
+        margin-bottom: 3px;
+    }
+
+    .class-room {
+        font-size: 0.85rem;
+        background: rgba(0, 0, 0, 0.2);
+        padding: 3px 5px;
+        border-radius: 3px;
+    }
+
+    .free-slot {
+        background: #f0f9ff;
+        color: #94a3b8;
+        font-style: italic;
+    }
+
+    @media (max-width: 768px) {
+        .timetable-grid {
+            font-size: 0.85rem;
+        }
+
+        .timetable-cell {
+            min-height: 60px;
+            padding: 10px;
+        }
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="container-fluid">
+    <!-- Header -->
+    <div class="row mb-4">
+        <div class="col-lg-8">
+            <h1 class="page-title">
+                <i class="fas fa-calendar"></i> Timetable
+            </h1>
+            <p class="page-subtitle">
+                {{ university.name }} - {{ section_code }}
+            </p>
+        </div>
+        <div class="col-lg-4 text-lg-end d-flex gap-2 justify-content-lg-end flex-wrap">
+            {% if timetable %}
+            <a href="/api/download-section/{{ university.id }}/{{ section_code }}"
+               class="btn btn-warning">
+                <i class="fas fa-download"></i> Download CSV
+            </a>
+            {% endif %}
+            <a href="/view-schedule/{{ university.id }}" class="btn btn-primary">
+                <i class="fas fa-calendar-week"></i> Full Schedule
+            </a>
+            <a href="/university/{{ university.id }}" class="btn btn-outline-secondary">
+                <i class="fas fa-arrow-left"></i> Back
+            </a>
+        </div>
+    </div>
+
+    {% if error %}
+    <div class="row">
+        <div class="col-lg-12">
+            <div class="alert alert-warning" role="alert">
+                <i class="fas fa-exclamation-triangle"></i>
+                {{ error }}
+            </div>
+            <a href="/schedule" class="btn btn-primary">
+                <i class="fas fa-magic"></i> Generate Schedule
+            </a>
+        </div>
+    </div>
+    {% else %}
+    <!-- Timetable -->
+    <div class="row mb-4">
+        <div class="col-lg-12">
+            <div class="card">
+                <div class="card-header">
+                    <i class="fas fa-calendar-alt"></i> Weekly Schedule
+                </div>
+                <div class="card-body" style="overflow-x: auto;">
+                    <div class="timetable-grid">
+                        <!-- Header row with days -->
+                        <div class="timetable-cell timetable-header"></div>
+                        {% for day in university.days %}
+                        <div class="timetable-cell timetable-header">
+                            <strong>{{ day }}</strong>
+                        </div>
+                        {% endfor %}
+
+                        <!-- Time slots rows -->
+                        {% for slot in university.time_slots %}
+                        <div class="timetable-cell timetable-timeslot">
+                            {{ slot.name }}
+                        </div>
+
+                        {% for day in university.days %}
+                        <div class="timetable-cell {% if not timetable[day][slot.id] %}free-slot{% endif %}">
+                            {% if timetable[day][slot.id] %}
+                                {% set class_info = timetable[day][slot.id] %}
+                                <div class="class-item">
+                                    <div class="class-code">{{ class_info.subject_code }}</div>
+                                    <div class="class-teacher">{{ class_info.teacher_name }}</div>
+                                    <div class="class-room">{{ class_info.room_name }}</div>
+                                </div>
+                            {% else %}
+                                FREE
+                            {% endif %}
+                        </div>
+                        {% endfor %}
+
+                        {% endfor %}
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Legend -->
+    <div class="row mb-4">
+        <div class="col-lg-12">
+            <div class="card">
+                <div class="card-header">
+                    <i class="fas fa-key"></i> Legend
+                </div>
+                <div class="card-body">
+                    <div class="row g-4">
+                        <div class="col-md-6">
+                            <div class="d-flex align-items-center">
+                                <div class="class-item" style="margin: 0; min-width: 150px;">
+                                    <small>Subject Code</small>
+                                    <div style="font-size: 0.8rem;">Teacher Name</div>
+                                    <div style="font-size: 0.8rem;">Room Name</div>
+                                </div>
+                                <p class="ms-3 mb-0">Scheduled Class</p>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="d-flex align-items-center">
+                                <div class="timetable-cell free-slot" style="min-width: 150px;">
+                                    FREE
+                                </div>
+                                <p class="ms-3 mb-0">Available Time Slot</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Information -->
+    <div class="row">
+        <div class="col-lg-12">
+            <div class="card">
+                <div class="card-header">
+                    <i class="fas fa-info-circle"></i> Information
+                </div>
+                <div class="card-body">
+                    <div class="row">
+                        <div class="col-md-6">
+                            <p><strong>Section:</strong> {{ section_code }}</p>
+                            <p><strong>University:</strong> {{ university.name }}</p>
+                        </div>
+                        <div class="col-md-6">
+                            <p><strong>Days:</strong> {{ university.days|join(', ') }}</p>
+                            <p><strong>Time Slots:</strong> {{ university.time_slots|length }}</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    {% endif %}
+</div>
+{% endblock %}

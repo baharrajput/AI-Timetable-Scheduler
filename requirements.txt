@@ -1,0 +1,23 @@
+# =====================================================================
+# REQUIREMENTS.TXT - Dependencies
+# =====================================================================
+
+# This project uses only Python standard library - NO EXTERNAL DEPENDENCIES!
+# Compatible with Python 3.8+
+
+# Standard libraries used:
+# - random (for random scheduling)
+# - No third-party packages required
+
+
+# To set up development environment:
+# python -m venv venv
+# venv\Scripts\activate  (Windows)
+# source venv/bin/activate (Linux/Mac)
+
+
+# Optional - For future enhancements:
+# openpyxl==3.11.2  (For Excel export)
+# reportlab==4.0.4  (For PDF generation)
+# flask==3.0.0  (For web interface)
+# tkinter  (Usually comes with Python)

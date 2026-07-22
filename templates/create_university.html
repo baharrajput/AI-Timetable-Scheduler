@@ -1,0 +1,309 @@
+{% extends "base.html" %}
+{% block title %}Create University - AI Timetable Scheduler{% endblock %}
+
+{% block extra_css %}
+<style>
+  .mode-tab { cursor:pointer; padding:14px 30px; border-radius:10px 10px 0 0;
+              font-weight:700; font-size:1rem; border:none; background:#e8edf5; color:#555;
+              transition:.2s; }
+  .mode-tab.active { background:#fff; color:#1e3a5f; box-shadow:0 -3px 8px rgba(0,0,0,.08); }
+  .tab-body { background:#fff; border-radius:0 10px 10px 10px;
+              box-shadow:0 8px 25px rgba(0,0,0,.1); padding:36px; }
+
+  /* Drag-drop zone */
+  .drop-zone { border:3px dashed #93c5fd; border-radius:14px; padding:48px 20px;
+               text-align:center; cursor:pointer; transition:.2s; background:#f0f7ff; }
+  .drop-zone:hover, .drop-zone.drag-over { border-color:#3b82f6; background:#dbeafe; }
+  .drop-zone i { font-size:3rem; color:#3b82f6; margin-bottom:12px; display:block; }
+  .drop-zone p  { margin:0; color:#555; }
+
+  /* Progress steps */
+  .step-list { list-style:none; padding:0; margin:0; }
+  .step-list li { display:flex; align-items:center; gap:10px; padding:8px 0;
+                  border-bottom:1px solid #f0f0f0; font-size:.88rem; }
+  .step-list li:last-child { border:none; }
+  .step-icon { width:28px; height:28px; border-radius:50%; display:flex;
+               align-items:center; justify-content:center; font-size:.75rem;
+               font-weight:700; flex-shrink:0; }
+  .step-icon.done  { background:#d1fae5; color:#065f46; }
+  .step-icon.error { background:#fce8e8; color:#b91c1c; }
+  .step-icon.wait  { background:#e8edf5; color:#888; }
+
+  #importResult { display:none; }
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="container-fluid">
+
+  <!-- Header -->
+  <div class="row mb-4">
+    <div class="col-lg-8 mx-auto text-center">
+      <h1 class="page-title"><i class="fas fa-plus-circle"></i> Create New University</h1>
+      <p class="page-subtitle">Set up your institution manually or import everything from a CSV</p>
+    </div>
+  </div>
+
+  <div class="row">
+    <div class="col-lg-8 mx-auto">
+
+      <!-- Mode tabs -->
+      <div class="d-flex gap-1 mb-0">
+        <button class="mode-tab active" onclick="switchMode('manual', this)">
+          <i class="fas fa-keyboard"></i> Manual Entry
+        </button>
+        <button class="mode-tab" onclick="switchMode('csv', this)">
+          <i class="fas fa-file-csv"></i> Import from CSV
+        </button>
+      </div>
+
+      <!-- ── MANUAL TAB ── -->
+      <div id="paneManual" class="tab-body">
+        <form id="universityForm">
+          <div class="mb-4">
+            <label class="form-label"><i class="fas fa-university"></i> University Name</label>
+            <input type="text" class="form-control form-control-lg" id="universityName"
+                   placeholder="e.g., FAST University" required>
+            <small class="text-muted">Full name of your institution</small>
+          </div>
+          <div class="mb-4">
+            <label class="form-label"><i class="fas fa-map-marker-alt"></i> City</label>
+            <input type="text" class="form-control form-control-lg" id="cityName"
+                   placeholder="e.g., Islamabad" required>
+            <small class="text-muted">Location of your institution</small>
+          </div>
+          <div class="alert alert-info">
+            <i class="fas fa-info-circle"></i>
+            After creating the university you can add departments, teachers, rooms, sections
+            and subjects — or use the <strong>Import CSV</strong> tab to do it all at once.
+          </div>
+          <div class="d-grid gap-3">
+            <button type="submit" class="btn btn-success btn-lg">
+              <i class="fas fa-check"></i> Create University
+            </button>
+            <a href="/universities" class="btn btn-outline-secondary btn-lg">
+              <i class="fas fa-times"></i> Cancel
+            </a>
+          </div>
+        </form>
+      </div>
+
+      <!-- ── CSV TAB ── -->
+      <div id="paneCSV" class="tab-body" style="display:none;">
+
+        <!-- Step guide -->
+        <div class="alert alert-info mb-4">
+          <strong><i class="fas fa-list-ol"></i> How it works (3 steps)</strong>
+          <ol class="mb-0 mt-2">
+            <li>Download the template below</li>
+            <li>Fill it in Excel / Google Sheets, then save as <strong>CSV</strong></li>
+            <li>Upload it here — the system creates the university with <em>all</em> data automatically</li>
+          </ol>
+        </div>
+
+        <!-- Template download -->
+        <div class="d-flex align-items-center gap-3 mb-4 p-3"
+             style="background:#f0fdf4;border-radius:10px;border:1px solid #bbf7d0;">
+          <i class="fas fa-file-csv fa-2x text-success"></i>
+          <div>
+            <strong>Download the CSV Template</strong><br>
+            <small class="text-muted">Contains example data for every row type (university, department, teacher, room, section, subject)</small>
+          </div>
+          <a href="/api/csv-template/university" class="btn btn-success ms-auto">
+            <i class="fas fa-download"></i> Download Template
+          </a>
+        </div>
+
+        <!-- CSV column guide -->
+        <div class="card mb-4">
+          <div class="card-header" style="font-size:.9rem;">
+            <i class="fas fa-table"></i> CSV Format Guide
+          </div>
+          <div class="card-body p-0">
+            <div class="table-responsive">
+              <table class="table table-sm mb-0" style="font-size:.82rem;">
+                <thead>
+                  <tr>
+                    <th>type</th><th>field1</th><th>field2</th><th>field3</th>
+                    <th>field4</th><th>field5</th><th>field6</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr><td><code>university</code></td><td>name</td><td>city</td><td colspan="4" class="text-muted">—</td></tr>
+                  <tr><td><code>department</code></td><td>dept_code</td><td>dept_name</td><td>building</td><td colspan="3" class="text-muted">—</td></tr>
+                  <tr><td><code>teacher</code></td><td>dept_code</td><td>name</td><td>specialization</td><td>max_hours</td><td colspan="2" class="text-muted">—</td></tr>
+                  <tr><td><code>room</code></td><td>dept_code</td><td>room_code</td><td>room_name</td><td>capacity</td><td>type</td><td class="text-muted">—</td></tr>
+                  <tr><td><code>section</code></td><td>dept_code</td><td>section_code</td><td>student_count</td><td colspan="3" class="text-muted">—</td></tr>
+                  <tr><td><code>subject</code></td><td>dept_code</td><td>subject_code</td><td>subject_name</td><td>type</td><td>credits</td><td>teacher_name</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <!-- Drop zone -->
+        <div class="drop-zone" id="dropZone" onclick="document.getElementById('csvFileInput').click()">
+          <i class="fas fa-cloud-upload-alt"></i>
+          <p><strong>Click to select</strong> or drag &amp; drop your CSV file here</p>
+          <p class="mt-1" style="font-size:.82rem;color:#888;" id="fileNameDisplay">No file selected</p>
+        </div>
+        <input type="file" id="csvFileInput" accept=".csv" style="display:none;">
+
+        <div class="d-grid gap-3 mt-4">
+          <button class="btn btn-success btn-lg" id="importBtn" onclick="doUniversityImport()" disabled>
+            <i class="fas fa-magic"></i> Create University from CSV
+          </button>
+          <a href="/universities" class="btn btn-outline-secondary btn-lg">
+            <i class="fas fa-times"></i> Cancel
+          </a>
+        </div>
+
+        <!-- Result panel -->
+        <div id="importResult" class="mt-4"></div>
+      </div>
+      <!-- end CSV pane -->
+
+    </div>
+  </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+  // ── Mode switch ──────────────────────────────────────────────
+  function switchMode(mode, el) {
+    document.querySelectorAll('.mode-tab').forEach(t => t.classList.remove('active'));
+    el.classList.add('active');
+    document.getElementById('paneManual').style.display = mode === 'manual' ? 'block' : 'none';
+    document.getElementById('paneCSV').style.display    = mode === 'csv'    ? 'block' : 'none';
+  }
+
+  // ── Manual form submit ───────────────────────────────────────
+  document.getElementById('universityForm').addEventListener('submit', async (e) => {
+    e.preventDefault();
+    showLoading();
+    try {
+      const result = await apiCall('/create-university', 'POST', {
+        name: document.getElementById('universityName').value,
+        city: document.getElementById('cityName').value,
+      });
+      showToast(result.message, 'success');
+      setTimeout(() => { window.location.href = `/university/${result.uni_id}`; }, 1200);
+    } catch (err) {
+      showToast(err.message || 'Error creating university', 'danger');
+    } finally {
+      hideLoading();
+    }
+  });
+
+  // ── File selection ───────────────────────────────────────────
+  const fileInput = document.getElementById('csvFileInput');
+  const dropZone  = document.getElementById('dropZone');
+  const importBtn = document.getElementById('importBtn');
+
+  fileInput.addEventListener('change', () => {
+    if (fileInput.files[0]) {
+      document.getElementById('fileNameDisplay').textContent = fileInput.files[0].name;
+      importBtn.disabled = false;
+    }
+  });
+
+  // Drag-and-drop
+  dropZone.addEventListener('dragover', e => { e.preventDefault(); dropZone.classList.add('drag-over'); });
+  dropZone.addEventListener('dragleave', () => dropZone.classList.remove('drag-over'));
+  dropZone.addEventListener('drop', e => {
+    e.preventDefault();
+    dropZone.classList.remove('drag-over');
+    const f = e.dataTransfer.files[0];
+    if (f && f.name.endsWith('.csv')) {
+      fileInput.files = e.dataTransfer.files;
+      document.getElementById('fileNameDisplay').textContent = f.name;
+      importBtn.disabled = false;
+    } else {
+      showToast('Please drop a .csv file', 'warning');
+    }
+  });
+
+  // ── CSV import ───────────────────────────────────────────────
+  async function doUniversityImport() {
+    const file = fileInput.files[0];
+    if (!file) { showToast('Select a CSV file first', 'warning'); return; }
+
+    showLoading();
+    importBtn.disabled = true;
+
+    const formData = new FormData();
+    formData.append('file', file);
+
+    try {
+      const resp   = await fetch('/api/import-university-csv', { method:'POST', body:formData });
+      const result = await resp.json();
+
+      const panel = document.getElementById('importResult');
+      panel.style.display = 'block';
+
+      if (!result.success || result.error) {
+        panel.innerHTML = `<div class="alert alert-danger">
+          <i class="fas fa-times-circle"></i> <strong>Error:</strong> ${result.error || 'Import failed'}
+        </div>`;
+        importBtn.disabled = false;
+        return;
+      }
+
+      const r = result.report;
+      const hasErrors = r.errors && r.errors.length > 0;
+
+      // Build step list
+      const steps = [
+        { label: `University: <strong>${r.university}</strong>`, ok: !!r.university },
+        { label: `Departments: <strong>${r.departments}</strong> added`, ok: r.departments > 0 },
+        { label: `Teachers: <strong>${r.teachers}</strong> added`, ok: r.teachers > 0 },
+        { label: `Rooms: <strong>${r.rooms}</strong> added`, ok: r.rooms > 0 },
+        { label: `Sections: <strong>${r.sections}</strong> added`, ok: r.sections > 0 },
+        { label: `Subjects: <strong>${r.subjects}</strong> added`, ok: r.subjects > 0 },
+      ];
+
+      let stepsHtml = '<ul class="step-list">';
+      steps.forEach(s => {
+        const cls = s.ok ? 'done' : 'wait';
+        const ico = s.ok ? '✓' : '–';
+        stepsHtml += `<li>
+          <span class="step-icon ${cls}">${ico}</span>
+          <span>${s.label}</span>
+        </li>`;
+      });
+      stepsHtml += '</ul>';
+
+      let errHtml = '';
+      if (hasErrors) {
+        errHtml = `<div class="alert alert-warning mt-3" style="font-size:.83rem;">
+          <i class="fas fa-exclamation-triangle"></i> <strong>${r.errors.length} warnings:</strong>
+          <ul class="mb-0 mt-1">${r.errors.map(e => `<li>${e}</li>`).join('')}</ul>
+        </div>`;
+      }
+
+      panel.innerHTML = `
+        <div class="alert ${hasErrors ? 'alert-warning' : 'alert-success'}">
+          <i class="fas fa-${hasErrors ? 'exclamation-triangle' : 'check-circle'}"></i>
+          <strong>${result.message}</strong>
+        </div>
+        <div class="card"><div class="card-body">${stepsHtml}</div></div>
+        ${errHtml}
+        <div class="d-grid mt-3">
+          <a href="/university/${result.uni_id}" class="btn btn-primary btn-lg">
+            <i class="fas fa-arrow-right"></i> Open University
+          </a>
+        </div>`;
+
+      showToast(result.message, 'success');
+
+    } catch (err) {
+      document.getElementById('importResult').innerHTML =
+        `<div class="alert alert-danger"><i class="fas fa-times-circle"></i> Network error: ${err.message}</div>`;
+      importBtn.disabled = false;
+    } finally {
+      hideLoading();
+    }
+  }
+</script>
+{% endblock %}

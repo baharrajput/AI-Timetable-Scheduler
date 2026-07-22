@@ -1,0 +1,293 @@
+{% extends "base.html" %}
+
+{% block title %}View Schedule - {{ university.name }}{% endblock %}
+
+{% block extra_css %}
+<style>
+    .filter-bar { background: #fff; border-radius: 12px; padding: 20px; box-shadow: 0 4px 15px rgba(0,0,0,.08); margin-bottom: 24px; }
+    .filter-bar label { font-weight: 600; font-size: .85rem; color: #555; margin-bottom: 4px; display: block; }
+    .filter-bar select { border: 2px solid #e0e0e0; border-radius: 8px; padding: 8px 12px; font-size: .9rem; }
+    .filter-bar select:focus { border-color: #3b82f6; outline: none; box-shadow: 0 0 0 3px rgba(59,130,246,.15); }
+
+    .stats-row { display: flex; gap: 16px; flex-wrap: wrap; margin-bottom: 20px; }
+    .stat-pill { background: linear-gradient(135deg,#3b82f6,#2d5a8c); color:#fff; padding: 10px 20px;
+                 border-radius: 30px; font-size:.9rem; font-weight:600; white-space:nowrap; }
+    .stat-pill.green  { background: linear-gradient(135deg,#10b981,#059669); }
+    .stat-pill.orange { background: linear-gradient(135deg,#f59e0b,#d97706); }
+    .stat-pill.purple { background: linear-gradient(135deg,#8b5cf6,#7c3aed); }
+
+    .badge-lecture { background: #3b82f6; color:#fff; padding:4px 10px; border-radius:12px; font-size:.78rem; }
+    .badge-lab     { background: #ef4444; color:#fff; padding:4px 10px; border-radius:12px; font-size:.78rem; }
+
+    #scheduleTable th { background: linear-gradient(90deg,#1e3a5f,#2d5a8c); color:#fff; font-weight:600;
+                        padding: 12px 15px; white-space:nowrap; }
+    #scheduleTable td { padding: 12px 15px; vertical-align: middle; border-bottom: 1px solid #eee; }
+    #scheduleTable tr:hover td { background: #f0f7ff; }
+
+    .no-data { text-align:center; padding: 60px 20px; color: #888; }
+    .no-data i { font-size: 3rem; margin-bottom: 16px; display:block; opacity:.4; }
+
+    .day-badge { padding:4px 12px; border-radius:20px; font-size:.82rem; font-weight:600;
+                 background: #e0f0ff; color:#1e3a5f; }
+
+    .view-toggle { display:flex; gap:8px; margin-bottom:16px; }
+    .view-toggle .btn { padding:6px 16px; font-size:.85rem; border-radius:20px; }
+
+    .count-badge { background:#e0f0ff; color:#1e3a5f; border-radius:20px;
+                   padding:3px 10px; font-size:.8rem; font-weight:700; }
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="container-fluid">
+
+    <!-- Header -->
+    <div class="row mb-4">
+        <div class="col-lg-8">
+            <h1 class="page-title"><i class="fas fa-calendar-week"></i> View Schedule</h1>
+            <p class="page-subtitle">{{ university.name }} &mdash; {{ university.city }}</p>
+        </div>
+        <div class="col-lg-4 text-lg-end d-flex gap-2 justify-content-lg-end align-items-start flex-wrap">
+            {% if has_schedule %}
+            <a href="/api/download-timetable/{{ university.id }}" class="btn btn-warning">
+                <i class="fas fa-download"></i> Download CSV
+            </a>
+            <a href="/free-slots/{{ university.id }}" class="btn btn-info text-white">
+                <i class="fas fa-user-clock"></i> Free Slots
+            </a>
+            {% endif %}
+            <a href="/schedule" class="btn btn-success">
+                <i class="fas fa-bolt"></i> Re-generate
+            </a>
+            <a href="/university/{{ university.id }}" class="btn btn-outline-secondary">
+                <i class="fas fa-arrow-left"></i> Back
+            </a>
+        </div>
+    </div>
+
+    {% if not has_schedule %}
+    <!-- No schedule yet -->
+    <div class="card">
+        <div class="card-body no-data">
+            <i class="fas fa-calendar-times"></i>
+            <h5>No Schedule Generated Yet</h5>
+            <p>Generate a timetable first, then come back here to view and filter it.</p>
+            <a href="/schedule" class="btn btn-primary btn-lg mt-2">
+                <i class="fas fa-magic"></i> Generate Schedule
+            </a>
+        </div>
+    </div>
+    {% else %}
+
+    <!-- Stats row (filled by JS) -->
+    <div class="stats-row" id="statsRow">
+        <div class="stat-pill"><i class="fas fa-spinner fa-spin"></i> Loading...</div>
+    </div>
+
+    <!-- Filter bar -->
+    <div class="filter-bar">
+        <div class="row g-3 align-items-end">
+            <div class="col-sm-6 col-md-3">
+                <label><i class="fas fa-sitemap"></i> Department</label>
+                <select id="filterDept" class="form-select">
+                    <option value="">All Departments</option>
+                    {% for dept in university.departments %}
+                    <option value="{{ dept.code }}">{{ dept.code }} &mdash; {{ dept.name }}</option>
+                    {% endfor %}
+                </select>
+            </div>
+            <div class="col-sm-6 col-md-3">
+                <label><i class="fas fa-layer-group"></i> Section</label>
+                <select id="filterSection" class="form-select">
+                    <option value="">All Sections</option>
+                </select>
+            </div>
+            <div class="col-sm-6 col-md-3">
+                <label><i class="fas fa-chalkboard-user"></i> Teacher</label>
+                <select id="filterTeacher" class="form-select">
+                    <option value="">All Teachers</option>
+                </select>
+            </div>
+            <div class="col-sm-6 col-md-2">
+                <label><i class="fas fa-calendar-day"></i> Day</label>
+                <select id="filterDay" class="form-select">
+                    <option value="">All Days</option>
+                    {% for day in university.days %}
+                    <option value="{{ day }}">{{ day }}</option>
+                    {% endfor %}
+                </select>
+            </div>
+            <div class="col-sm-12 col-md-1 d-flex align-items-end">
+                <button class="btn btn-outline-secondary w-100" onclick="resetFilters()">
+                    <i class="fas fa-undo"></i>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Results count -->
+    <div class="d-flex justify-content-between align-items-center mb-3">
+        <div>
+            Showing <span class="count-badge" id="resultCount">0</span> classes
+        </div>
+    </div>
+
+    <!-- Schedule Table -->
+    <div class="card">
+        <div class="card-body p-0">
+            <div class="table-responsive">
+                <table class="table mb-0" id="scheduleTable">
+                    <thead>
+                        <tr>
+                            <th>Day</th>
+                            <th>Time</th>
+                            <th>Section</th>
+                            <th>Subject</th>
+                            <th>Type</th>
+                            <th>Teacher</th>
+                            <th>Room</th>
+                            <th>Dept</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+                    <tbody id="scheduleBody">
+                        <tr>
+                            <td colspan="9" class="no-data">
+                                <i class="fas fa-spinner fa-spin"></i>
+                                Loading schedule...
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    {% endif %}
+</div>
+{% endblock %}
+
+{% block extra_js %}
+{% if has_schedule %}
+<script>
+    const UNI_ID = '{{ university.id }}';
+    let allClasses = [];
+    let filteredClasses = [];
+
+    // Load data on page load
+    async function loadSchedule() {
+        try {
+            const data = await apiCall(`/api/schedule-data/${UNI_ID}`);
+            allClasses = data.classes || [];
+            renderStats(data.stats || {});
+            populateFilterDropdowns();
+            applyFilters();
+        } catch (e) {
+            document.getElementById('scheduleBody').innerHTML =
+                `<tr><td colspan="9" class="no-data"><i class="fas fa-exclamation-triangle"></i> Error loading schedule.</td></tr>`;
+        }
+    }
+
+    function renderStats(stats) {
+        const row = document.getElementById('statsRow');
+        if (!stats || !stats.total_classes) {
+            row.innerHTML = '';
+            return;
+        }
+        const rate = Math.min(parseFloat(stats.completion_rate || 0), 100).toFixed(1);
+        row.innerHTML = `
+            <div class="stat-pill"><i class="fas fa-list"></i> Total Tasks: ${stats.total_classes}</div>
+            <div class="stat-pill green"><i class="fas fa-check"></i> Scheduled: ${stats.scheduled}</div>
+            <div class="stat-pill orange"><i class="fas fa-times"></i> Failed: ${stats.failed}</div>
+            <div class="stat-pill purple"><i class="fas fa-percentage"></i> Rate: ${rate}%</div>
+            <div class="stat-pill" style="background:linear-gradient(135deg,#475569,#334155)">
+                <i class="fas fa-clock"></i> Time: ${(stats.duration || 0).toFixed(2)}s
+            </div>`;
+    }
+
+    function populateFilterDropdowns() {
+        const sections  = [...new Set(allClasses.map(c => c.section))].sort();
+        const teachers  = [...new Set(allClasses.map(c => c.teacher))].sort();
+
+        const secSel = document.getElementById('filterSection');
+        sections.forEach(s => {
+            const o = document.createElement('option');
+            o.value = s; o.textContent = s;
+            secSel.appendChild(o);
+        });
+
+        const teachSel = document.getElementById('filterTeacher');
+        teachers.forEach(t => {
+            const o = document.createElement('option');
+            o.value = t; o.textContent = t;
+            teachSel.appendChild(o);
+        });
+    }
+
+    function applyFilters() {
+        const dept    = document.getElementById('filterDept').value;
+        const section = document.getElementById('filterSection').value;
+        const teacher = document.getElementById('filterTeacher').value;
+        const day     = document.getElementById('filterDay').value;
+
+        filteredClasses = allClasses.filter(c =>
+            (!dept    || c.dept    === dept)    &&
+            (!section || c.section === section) &&
+            (!teacher || c.teacher === teacher) &&
+            (!day     || c.day     === day)
+        );
+
+        renderTable();
+    }
+
+    function renderTable() {
+        const tbody = document.getElementById('scheduleBody');
+        document.getElementById('resultCount').textContent = filteredClasses.length;
+
+        if (filteredClasses.length === 0) {
+            tbody.innerHTML = `<tr><td colspan="9" class="no-data">
+                <i class="fas fa-search"></i><br>No classes match the selected filters.</td></tr>`;
+            return;
+        }
+
+        tbody.innerHTML = filteredClasses.map(c => `
+            <tr>
+                <td><span class="day-badge">${c.day}</span></td>
+                <td><small>${c.time}</small></td>
+                <td><strong>${c.section}</strong></td>
+                <td>
+                    <div><strong>${c.subject_code}</strong></div>
+                    <small class="text-muted">${c.subject_name}</small>
+                </td>
+                <td>
+                    <span class="${c.type === 'Lab' ? 'badge-lab' : 'badge-lecture'}">${c.type}</span>
+                </td>
+                <td>${c.teacher}</td>
+                <td><small>${c.room}</small></td>
+                <td><span class="badge bg-secondary">${c.dept}</span></td>
+                <td>
+                    <a href="/timetable/${UNI_ID}/${encodeURIComponent(c.section)}"
+                       class="btn btn-sm btn-primary" title="View section timetable">
+                        <i class="fas fa-calendar"></i>
+                    </a>
+                </td>
+            </tr>`).join('');
+    }
+
+    function resetFilters() {
+        document.getElementById('filterDept').value    = '';
+        document.getElementById('filterSection').value = '';
+        document.getElementById('filterTeacher').value = '';
+        document.getElementById('filterDay').value     = '';
+        applyFilters();
+    }
+
+    // Attach filter listeners
+    ['filterDept','filterSection','filterTeacher','filterDay'].forEach(id =>
+        document.getElementById(id).addEventListener('change', applyFilters)
+    );
+
+    loadSchedule();
+</script>
+{% endif %}
+{% endblock %}

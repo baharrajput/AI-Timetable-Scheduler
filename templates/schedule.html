@@ -1,0 +1,191 @@
+{% extends "base.html" %}
+
+{% block title %}Generate Schedule - AI Timetable Scheduler{% endblock %}
+
+{% block content %}
+<div class="container-fluid">
+    <!-- Header -->
+    <div class="row mb-5">
+        <div class="col-lg-8">
+            <h1 class="page-title">
+                <i class="fas fa-magic"></i> Generate Timetable
+            </h1>
+            <p class="page-subtitle">Create schedules using CSP backtracking algorithm</p>
+        </div>
+    </div>
+
+    {% if universities %}
+    <!-- Selection Card -->
+    <div class="row mb-4">
+        <div class="col-lg-8 mx-auto">
+            <div class="card">
+                <div class="card-header">
+                    <i class="fas fa-cogs"></i> Scheduling Configuration
+                </div>
+                <div class="card-body">
+                    <form id="scheduleForm">
+                        <div class="mb-3">
+                            <label for="universitySelect" class="form-label">
+                                <i class="fas fa-university"></i> Select University
+                            </label>
+                            <select class="form-select form-select-lg" id="universitySelect" name="uni_id" required>
+                                <option value="">Choose a university...</option>
+                                {% for uni in universities %}
+                                <option value="{{ uni.id }}">
+                                    {{ uni.name }} ({{ uni.city }}) - {{ uni.departments|length }} depts
+                                </option>
+                                {% endfor %}
+                            </select>
+                        </div>
+
+                        <div class="alert alert-info" role="alert">
+                            <i class="fas fa-info-circle"></i>
+                            <strong>How it works:</strong>
+                            <ul class="mb-0 mt-2">
+                                <li>Uses CSP (Constraint Satisfaction Problem) algorithm</li>
+                                <li>Respects department isolation constraints</li>
+                                <li>Validates teacher availability</li>
+                                <li>Checks room capacity and type</li>
+                                <li>Prevents double booking of resources</li>
+                            </ul>
+                        </div>
+
+                        <div class="d-grid gap-2">
+                            <button type="submit" class="btn btn-success btn-lg">
+                                <i class="fas fa-bolt"></i> Generate Timetable
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Results Card (initially hidden) -->
+    <div class="row mb-4" id="resultsContainer" style="display: none;">
+        <div class="col-lg-10 mx-auto">
+            <div class="card">
+                <div class="card-header">
+                    <i class="fas fa-chart-bar"></i> Scheduling Results
+                </div>
+                <div class="card-body">
+                    <div class="row g-4" id="resultsContent">
+                        <!-- Results will be inserted here -->
+                    </div>
+
+                    <div class="mt-4">
+                        <a href="#" id="viewScheduleBtn" class="btn btn-primary btn-lg">
+                            <i class="fas fa-calendar-week"></i> View Generated Schedules
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    {% else %}
+    <div class="row">
+        <div class="col-lg-8 mx-auto">
+            <div class="card text-center py-5">
+                <div class="card-body">
+                    <i class="fas fa-inbox fa-5x text-muted mb-3" style="opacity: 0.3;"></i>
+                    <h5 class="card-title">No Universities Found</h5>
+                    <p class="card-text text-muted">Create a university and add departments before scheduling</p>
+                    <a href="/create-university" class="btn btn-primary btn-lg">
+                        <i class="fas fa-plus"></i> Create University
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+    {% endif %}
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+    document.getElementById('scheduleForm').addEventListener('submit', async (e) => {
+        e.preventDefault();
+
+        const uni_id = document.getElementById('universitySelect').value;
+
+        if (!uni_id) {
+            showToast('Please select a university', 'warning');
+            return;
+        }
+
+        showLoading();
+
+        try {
+            const result = await apiCall('/api/generate-schedule', 'POST', { uni_id: uni_id });
+
+            // Display results
+            const resultsContainer = document.getElementById('resultsContainer');
+            const resultsContent = document.getElementById('resultsContent');
+
+            resultsContent.innerHTML = `
+                <div class="col-md-4">
+                    <div class="card text-center border-success">
+                        <div class="card-body">
+                            <h5 class="card-title text-success">
+                                <i class="fas fa-check-circle"></i>
+                            </h5>
+                            <div style="font-size: 2.5rem; font-weight: bold; color: #10b981;">
+                                ${result.result.scheduled}
+                            </div>
+                            <p class="card-text">Classes Scheduled</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-md-4">
+                    <div class="card text-center border-danger">
+                        <div class="card-body">
+                            <h5 class="card-title text-danger">
+                                <i class="fas fa-times-circle"></i>
+                            </h5>
+                            <div style="font-size: 2.5rem; font-weight: bold; color: #ef4444;">
+                                ${result.result.failed}
+                            </div>
+                            <p class="card-text">Classes Failed</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-md-4">
+                    <div class="card text-center border-primary">
+                        <div class="card-body">
+                            <h5 class="card-title text-primary">
+                                <i class="fas fa-percentage"></i>
+                            </h5>
+                            <div style="font-size: 2.5rem; font-weight: bold; color: #3b82f6;">
+                                ${result.result.completion_rate.toFixed(2)}%
+                            </div>
+                            <p class="card-text">Completion Rate</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-12">
+                    <div class="alert alert-success" role="alert">
+                        <i class="fas fa-check"></i>
+                        <strong>Success!</strong> Timetable generated in ${result.result.duration.toFixed(2)} seconds
+                    </div>
+                </div>
+            `;
+
+            resultsContainer.style.display = 'block';
+
+            // Set button link
+            document.getElementById('viewScheduleBtn').href = `/view-schedule/${uni_id}`;
+
+            showToast(result.message, 'success');
+
+        } catch (error) {
+            showToast(error.message || 'Error generating schedule', 'danger');
+        } finally {
+            hideLoading();
+        }
+    });
+</script>
+{% endblock %}

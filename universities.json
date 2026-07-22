@@ -1,0 +1,4101 @@
+{
+  "universities": [
+    {
+      "id": "uni_001",
+      "name": "Fast University Islamabad",
+      "city": "Islamabad",
+      "established": 2018,
+      "departments": [
+        {
+          "id": "dept_001",
+          "code": "CS",
+          "name": "Computer Science",
+          "building": "Block A",
+          "sections": [
+            {
+              "code": "CS-1A",
+              "student_count": 35
+            },
+            {
+              "code": "CS-1B",
+              "student_count": 30
+            },
+            {
+              "code": "CS-2A",
+              "student_count": 30
+            },
+            {
+              "code": "CS-2B",
+              "student_count": 30
+            }
+          ],
+          "teachers": [
+            {
+              "id": "T001",
+              "name": "Dr. Test",
+              "specialization": "AI",
+              "max_hours": 20
+            },
+            {
+              "id": "T002",
+              "name": "Dr. Fatima Khan",
+              "specialization": "Databases",
+              "max_hours": 22
+            }
+          ],
+          "rooms": [
+            {
+              "id": "CS101",
+              "name": "CS Lecture Hall",
+              "building": "CS Building",
+              "capacity": 60,
+              "type": "Lecture"
+            },
+            {
+              "id": "CS102",
+              "name": "CS Lab 2",
+              "building": "CS Building",
+              "capacity": 30,
+              "type": "Lab"
+            }
+          ],
+          "subjects": [
+            {
+              "code": "CS101",
+              "name": "Intro to CS",
+              "type": "Lecture",
+              "credits": 3,
+              "teacher_id": "T001"
+            },
+            {
+              "code": "CS102",
+              "name": "Programming Lab",
+              "type": "Lab",
+              "credits": 2
+            }
+          ]
+        }
+      ],
+      "time_slots": [
+        {
+          "id": "T1",
+          "name": "09:00 - 10:30"
+        },
+        {
+          "id": "T2",
+          "name": "10:30 - 12:00"
+        },
+        {
+          "id": "T3",
+          "name": "12:00 - 1:30"
+        },
+        {
+          "id": "T4",
+          "name": "2:00 - 3:30"
+        },
+        {
+          "id": "T5",
+          "name": "3:30 - 5:00"
+        }
+      ],
+      "days": [
+        "Monday",
+        "Tuesday",
+        "Wednesday",
+        "Thursday",
+        "Friday"
+      ]
+    },
+    {
+      "id": "uni_002",
+      "name": "FAST University",
+      "city": "Islamabad",
+      "established": 2026,
+      "created_at": "2026-06-06T14:56:35.390503",
+      "departments": [
+        {
+          "id": "dept_001",
+          "code": "CS",
+          "name": "Computer Science",
+          "building": "CS Building",
+          "sections": [
+            {
+              "code": "CS-1A",
+              "student_count": 30
+            },
+            {
+              "code": "CS-1B",
+              "student_count": 28
+            },
+            {
+              "code": "CS-2A",
+              "student_count": 32
+            },
+            {
+              "code": "CS-2B",
+              "student_count": 29
+            }
+          ],
+          "teachers": [
+            {
+              "id": "T001",
+              "name": "Dr. Ahmed Hassan",
+              "specialization": "Data Structures",
+              "max_hours": 24,
+              "department": "dept_001"
+            },
+            {
+              "id": "T002",
+              "name": "Dr. Fatima Khan",
+              "specialization": "Databases",
+              "max_hours": 22,
+              "department": "dept_001"
+            },
+            {
+              "id": "T003",
+              "name": "Mr. Ali Raza",
+              "specialization": "Web Development",
+              "max_hours": 20,
+              "department": "dept_001"
+            },
+            {
+              "id": "T004",
+              "name": "Dr. Hira Malik",
+              "specialization": "AI/ML",
+              "max_hours": 18,
+              "department": "dept_001"
+            }
+          ],
+          "rooms": [
+            {
+              "id": "CS101",
+              "name": "Lecture Hall 1",
+              "building": "CS Building",
+              "capacity": 50,
+              "type": "Lecture",
+              "department": "dept_001"
+            },
+            {
+              "id": "CS102",
+              "name": "Lecture Hall 2",
+              "building": "CS Building",
+              "capacity": 45,
+              "type": "Lecture",
+              "department": "dept_001"
+            },
+            {
+              "id": "CS201",
+              "name": "Lab 1",
+              "building": "CS Building",
+              "capacity": 30,
+              "type": "Lab",
+              "department": "dept_001"
+            },
+            {
+              "id": "CS202",
+              "name": "Lab 2",
+              "building": "CS Building",
+              "capacity": 30,
+              "type": "Lab",
+              "department": "dept_001"
+            }
+          ],
+          "subjects": [
+            {
+              "code": "CS101",
+              "name": "Data Structures",
+              "type": "Lecture",
+              "credits": 3,
+              "teacher_id": "T001",
+              "department": "dept_001"
+            },
+            {
+              "code": "CS102",
+              "name": "Database Management",
+              "type": "Lecture",
+              "credits": 3,
+              "teacher_id": "T002",
+              "department": "dept_001"
+            },
+            {
+              "code": "CS103",
+              "name": "Web Development",
+              "type": "Lecture",
+              "credits": 3,
+              "teacher_id": "T003",
+              "department": "dept_001"
+            },
+            {
+              "code": "CS201",
+              "name": "Programming Lab",
+              "type": "Lab",
+              "credits": 2,
+              "teacher_id": "T001",
+              "department": "dept_001"
+            },
+            {
+              "code": "CS202",
+              "name": "Database Lab",
+              "type": "Lab",
+              "credits": 2,
+              "teacher_id": "T002",
+              "department": "dept_001"
+            }
+          ]
+        },
+        {
+          "id": "dept_002",
+          "code": "SE",
+          "name": "Software Engineering",
+          "building": "SE Building",
+          "sections": [
+            {
+              "code": "SE-1A",
+              "student_count": 31
+            },
+            {
+              "code": "SE-1B",
+              "student_count": 30
+            },
+            {
+              "code": "SE-2A",
+              "student_count": 33
+            }
+          ],
+          "teachers": [
+            {
+              "id": "T001",
+              "name": "Dr. Sara Ahmed",
+              "specialization": "Software Design",
+              "max_hours": 24,
+              "department": "dept_002"
+            },
+            {
+              "id": "T002",
+              "name": "Mr. Hassan Khan",
+              "specialization": "Testing",
+              "max_hours": 22,
+              "department": "dept_002"
+            },
+            {
+              "id": "T003",
+              "name": "Dr. Zainab Ali",
+              "specialization": "DevOps",
+              "max_hours": 20,
+              "department": "dept_002"
+            }
+          ],
+          "rooms": [
+            {
+              "id": "SE101",
+              "name": "Lecture Hall 1",
+              "building": "SE Building",
+              "capacity": 55,
+              "type": "Lecture",
+              "department": "dept_002"
+            },
+            {
+              "id": "SE102",
+              "name": "Lecture Hall 2",
+              "building": "SE Building",
+              "capacity": 50,
+              "type": "Lecture",
+              "department": "dept_002"
+            },
+            {
+              "id": "SE201",
+              "name": "Lab 1",
+              "building": "SE Building",
+              "capacity": 28,
+              "type": "Lab",
+              "department": "dept_002"
+            },
+            {
+              "id": "SE202",
+              "name": "Lab 2",
+              "building": "SE Building",
+              "capacity": 28,
+              "type": "Lab",
+              "department": "dept_002"
+            }
+          ],
+          "subjects": [
+            {
+              "code": "SE101",
+              "name": "Software Engineering Principles",
+              "type": "Lecture",
+              "credits": 3,
+              "teacher_id": "T001",
+              "department": "dept_002"
+            },
+            {
+              "code": "SE102",
+              "name": "Software Testing",
+              "type": "Lecture",
+              "credits": 3,
+              "teacher_id": "T002",
+              "department": "dept_002"
+            },
+            {
+              "code": "SE103",
+              "name": "DevOps and Cloud",
+              "type": "Lecture",
+              "credits": 3,
+              "teacher_id": "T003",
+              "department": "dept_002"
+            },
+            {
+              "code": "SE201",
+              "name": "Design Lab",
+              "type": "Lab",
+              "credits": 2,
+              "teacher_id": "T001",
+              "department": "dept_002"
+            },
+            {
+              "code": "SE202",
+              "name": "Testing Lab",
+              "type": "Lab",
+              "credits": 2,
+              "teacher_id": "T002",
+              "department": "dept_002"
+            }
+          ]
+        },
+        {
+          "id": "dept_003",
+          "code": "AI",
+          "name": "Artificial Intelligence",
+          "building": "AI Building",
+          "sections": [
+            {
+              "code": "AI-1A",
+              "student_count": 25
+            },
+            {
+              "code": "AI-1B",
+              "student_count": 27
+            },
+            {
+              "code": "AI-2A",
+              "student_count": 26
+            }
+          ],
+          "teachers": [
+            {
+              "id": "T001",
+              "name": "Dr. Imran Khan",
+              "specialization": "Machine Learning",
+              "max_hours": 24,
+              "department": "dept_003"
+            },
+            {
+              "id": "T002",
+              "name": "Dr. Ayesha Siddiqui",
+              "specialization": "Deep Learning",
+              "max_hours": 22,
+              "department": "dept_003"
+            },
+            {
+              "id": "T003",
+              "name": "Mr. Bilal Ahmed",
+              "specialization": "NLP",
+              "max_hours": 20,
+              "department": "dept_003"
+            }
+          ],
+          "rooms": [
+            {
+              "id": "AI101",
+              "name": "Lecture Hall 1",
+              "building": "AI Building",
+              "capacity": 40,
+              "type": "Lecture",
+              "department": "dept_003"
+            },
+            {
+              "id": "AI102",
+              "name": "Lecture Hall 2",
+              "building": "AI Building",
+              "capacity": 40,
+              "type": "Lecture",
+              "department": "dept_003"
+            },
+            {
+              "id": "AI201",
+              "name": "GPU Lab",
+              "building": "AI Building",
+              "capacity": 25,
+              "type": "Lab",
+              "department": "dept_003"
+            },
+            {
+              "id": "AI202",
+              "name": "Research Lab",
+              "building": "AI Building",
+              "capacity": 20,
+              "type": "Lab",
+              "department": "dept_003"
+            }
+          ],
+          "subjects": [
+            {
+              "code": "AI101",
+              "name": "Introduction to AI",
+              "type": "Lecture",
+              "credits": 3,
+              "teacher_id": "T001",
+              "department": "dept_003"
+            },
+            {
+              "code": "AI102",
+              "name": "Machine Learning",
+              "type": "Lecture",
+              "credits": 3,
+              "teacher_id": "T001",
+              "department": "dept_003"
+            },
+            {
+              "code": "AI103",
+              "name": "Deep Learning",
+              "type": "Lecture",
+              "credits": 3,
+              "teacher_id": "T002",
+              "department": "dept_003"
+            },
+            {
+              "code": "AI201",
+              "name": "ML Lab",
+              "type": "Lab",
+              "credits": 2,
+              "teacher_id": "T001",
+              "department": "dept_003"
+            },
+            {
+              "code": "AI202",
+              "name": "DL Lab",
+              "type": "Lab",
+              "credits": 2,
+              "teacher_id": "T002",
+              "department": "dept_003"
+            }
+          ]
+        }
+      ],
+      "time_slots": [
+        {
+          "id": "T1",
+          "name": "09:00 - 10:30"
+        },
+        {
+          "id": "T2",
+          "name": "10:30 - 12:00"
+        },
+        {
+          "id": "T3",
+          "name": "12:00 - 01:30"
+        },
+        {
+          "id": "T4",
+          "name": "02:00 - 03:30"
+        },
+        {
+          "id": "T5",
+          "name": "03:30 - 05:00"
+        }
+      ],
+      "days": [
+        "Monday",
+        "Tuesday",
+        "Wednesday",
+        "Thursday",
+        "Friday"
+      ],
+      "timetable": {
+        "CS-1A": {
+          "Monday": {
+            "T1": {
+              "subject_code": "CS101",
+              "subject_name": "Data Structures",
+              "teacher_id": "T001",
+              "teacher_name": "Dr. Ahmed Hassan",
+              "room_id": "CS101",
+              "room_name": "Lecture Hall 1",
+              "section_code": "CS-1A",
+              "department": "dept_001",
+              "type": "Lecture"
+            },
+            "T2": null,
+            "T3": null,
+            "T4": null,
+            "T5": null
+          },
+          "Tuesday": {
+            "T1": null,
+            "T2": null,
+            "T3": null,
+            "T4": null,
+            "T5": null
+          },
+          "Wednesday": {
+            "T1": {
+              "subject_code": "CS201",
+              "subject_name": "Programming Lab",
+              "teacher_id": "T001",
+              "teacher_name": "Dr. Ahmed Hassan",
+              "room_id": "CS201",
+              "room_name": "Lab 1",
+              "section_code": "CS-1A",
+              "department": "dept_001",
+              "type": "Lab"
+            },
+            "T2": {
+              "subject_code": "CS202",
+              "subject_name": "Database Lab",
+              "teacher_id": "T002",
+              "teacher_name": "Dr. Fatima Khan",
+              "room_id": "CS201",
+              "room_name": "Lab 1",
+              "section_code": "CS-1A",
+              "department": "dept_001",
+              "type": "Lab"
+            },
+            "T3": {
+              "subject_code": "CS102",
+              "subject_name": "Database Management",
+              "teacher_id": "T002",
+              "teacher_name": "Dr. Fatima Khan",
+              "room_id": "CS202",
+              "room_name": "Lab 2",
+              "section_code": "CS-1A",
+              "department": "dept_001",
+              "type": "Lecture"
+            },
+            "T4": null,
+            "T5": {
+              "subject_code": "CS103",
+              "subject_name": "Web Development",
+              "teacher_id": "T003",
+              "teacher_name": "Mr. Ali Raza",
+              "room_id": "CS201",
+              "room_name": "Lab 1",
+              "section_code": "CS-1A",
+              "department": "dept_001",
+              "type": "Lecture"
+            }
+          },
+          "Thursday": {
+            "T1": null,
+            "T2": null,
+            "T3": null,
+            "T4": null,
+            "T5": null
+          },
+          "Friday": {
+            "T1": null,
+            "T2": null,
+            "T3": null,
+            "T4": null,
+            "T5": null
+          }
+        },
+        "CS-1B": {
+          "Monday": {
+            "T1": {
+              "subject_code": "CS202",
+              "subject_name": "Database Lab",
+              "teacher_id": "T002",
+              "teacher_name": "Dr. Fatima Khan",
+              "room_id": "CS201",
+              "room_name": "Lab 1",
+              "section_code": "CS-1B",
+              "department": "dept_001",
+              "type": "Lab"
+            },
+            "T2": null,
+            "T3": null,
+            "T4": null,
+            "T5": null
+          },
+          "Tuesday": {
+            "T1": null,
+            "T2": null,
+            "T3": null,
+            "T4": null,
+            "T5": {
+              "subject_code": "CS103",
+              "subject_name": "Web Development",
+              "teacher_id": "T003",
+              "teacher_name": "Mr. Ali Raza",
+              "room_id": "CS202",
+              "room_name": "Lab 2",
+              "section_code": "CS-1B",
+              "department": "dept_001",
+              "type": "Lecture"
+            }
+          },
+          "Wednesday": {
+            "T1": null,
+            "T2": null,
+            "T3": null,
+            "T4": null,
+            "T5": null
+          },
+          "Thursday": {
+            "T1": {
+              "subject_code": "CS101",
+              "subject_name": "Data Structures",
+              "teacher_id": "T001",
+              "teacher_name": "Dr. Ahmed Hassan",
+              "room_id": "CS102",
+              "room_name": "Lecture Hall 2",
+              "section_code": "CS-1B",
+              "department": "dept_001",
+              "type": "Lecture"
+            },
+            "T2": null,
+            "T3": null,
+            "T4": null,
+            "T5": null
+          },
+          "Friday": {
+            "T1": null,
+            "T2": null,
+            "T3": {
+              "subject_code": "CS102",
+              "subject_name": "Database Management",
+              "teacher_id": "T002",
+              "teacher_name": "Dr. Fatima Khan",
+              "room_id": "CS201",
+              "room_name": "Lab 1",
+              "section_code": "CS-1B",
+              "department": "dept_001",
+              "type": "Lecture"
+            },
+            "T4": null,
+            "T5": {
+              "subject_code": "CS201",
+              "subject_name": "Programming Lab",
+              "teacher_id": "T001",
+              "teacher_name": "Dr. Ahmed Hassan",
+              "room_id": "CS201",
+              "room_name": "Lab 1",
+              "section_code": "CS-1B",
+              "department": "dept_001",
+              "type": "Lab"
+            }
+          }
+        },
+        "CS-2A": {
+          "Monday": {
+            "T1": null,
+            "T2": null,
+            "T3": null,
+            "T4": null,
+            "T5": {
+              "subject_code": "CS103",
+              "subject_name": "Web Development",
+              "teacher_id": "T003",
+              "teacher_name": "Mr. Ali Raza",
+              "room_id": "CS102",
+              "room_name": "Lecture Hall 2",
+              "section_code": "CS-2A",
+              "department": "dept_001",
+              "type": "Lecture"
+            }
+          },
+          "Tuesday": {
+            "T1": null,
+            "T2": null,
+            "T3": null,
+            "T4": null,
+            "T5": null
+          },
+          "Wednesday": {
+            "T1": null,
+            "T2": null,
+            "T3": null,
+            "T4": null,
+            "T5": {
+              "subject_code": "CS101",
+              "subject_name": "Data Structures",
+              "teacher_id": "T001",
+              "teacher_name": "Dr. Ahmed Hassan",
+              "room_id": "CS102",
+              "room_name": "Lecture Hall 2",
+              "section_code": "CS-2A",
+              "department": "dept_001",
+              "type": "Lecture"
+            }
+          },
+          "Thursday": {
+            "T1": null,
+            "T2": null,
+            "T3": null,
+            "T4": {
+              "subject_code": "CS102",
+              "subject_name": "Database Management",
+              "teacher_id": "T002",
+              "teacher_name": "Dr. Fatima Khan",
+              "room_id": "CS101",
+              "room_name": "Lecture Hall 1",
+              "section_code": "CS-2A",
+              "department": "dept_001",
+              "type": "Lecture"
+            },
+            "T5": null
+          },
+          "Friday": {
+            "T1": null,
+            "T2": null,
+            "T3": null,
+            "T4": null,
+            "T5": null
+          }
+        },
+        "CS-2B": {
+          "Monday": {
+            "T1": {
+              "subject_code": "CS103",
+              "subject_name": "Web Development",
+              "teacher_id": "T003",
+              "teacher_name": "Mr. Ali Raza",
+              "room_id": "CS202",
+              "room_name": "Lab 2",
+              "section_code": "CS-2B",
+              "department": "dept_001",
+              "type": "Lecture"
+            },
+            "T2": null,
+            "T3": {
+              "subject_code": "CS101",
+              "subject_name": "Data Structures",
+              "teacher_id": "T001",
+              "teacher_name": "Dr. Ahmed Hassan",
+              "room_id": "CS202",
+              "room_name": "Lab 2",
+              "section_code": "CS-2B",
+              "department": "dept_001",
+              "type": "Lecture"
+            },
+            "T4": null,
+            "T5": null
+          },
+          "Tuesday": {
+            "T1": {
+              "subject_code": "CS102",
+              "subject_name": "Database Management",
+              "teacher_id": "T002",
+              "teacher_name": "Dr. Fatima Khan",
+              "room_id": "CS202",
+              "room_name": "Lab 2",
+              "section_code": "CS-2B",
+              "department": "dept_001",
+              "type": "Lecture"
+            },
+            "T2": null,
+            "T3": null,
+            "T4": null,
+            "T5": null
+          },
+          "Wednesday": {
+            "T1": null,
+            "T2": {
+              "subject_code": "CS201",
+              "subject_name": "Programming Lab",
+              "teacher_id": "T001",
+              "teacher_name": "Dr. Ahmed Hassan",
+              "room_id": "CS202",
+              "room_name": "Lab 2",
+              "section_code": "CS-2B",
+              "department": "dept_001",
+              "type": "Lab"
+            },
+            "T3": null,
+            "T4": null,
+            "T5": null
+          },
+          "Thursday": {
+            "T1": {
+              "subject_code": "CS202",
+              "subject_name": "Database Lab",
+              "teacher_id": "T002",
+              "teacher_name": "Dr. Fatima Khan",
+              "room_id": "CS201",
+              "room_name": "Lab 1",
+              "section_code": "CS-2B",
+              "department": "dept_001",
+              "type": "Lab"
+            },
+            "T2": null,
+            "T3": null,
+            "T4": null,
+            "T5": null
+          },
+          "Friday": {
+            "T1": null,
+            "T2": null,
+            "T3": null,
+            "T4": null,
+            "T5": null
+          }
+        },
+        "SE-1A": {
+          "Monday": {
+            "T1": null,
+            "T2": null,
+            "T3": null,
+            "T4": {
+              "subject_code": "SE103",
+              "subject_name": "DevOps and Cloud",
+              "teacher_id": "T003",
+              "teacher_name": "Dr. Zainab Ali",
+              "room_id": "SE101",
+              "room_name": "Lecture Hall 1",
+              "section_code": "SE-1A",
+              "department": "dept_002",
+              "type": "Lecture"
+            },
+            "T5": null
+          },
+          "Tuesday": {
+            "T1": null,
+            "T2": null,
+            "T3": null,
+            "T4": null,
+            "T5": null
+          },
+          "Wednesday": {
+            "T1": null,
+            "T2": null,
+            "T3": null,
+            "T4": null,
+            "T5": {
+              "subject_code": "SE101",
+              "subject_name": "Software Engineering Principles",
+              "teacher_id": "T001",
+              "teacher_name": "Dr. Sara Ahmed",
+              "room_id": "SE102",
+              "room_name": "Lecture Hall 2",
+              "section_code": "SE-1A",
+              "department": "dept_002",
+              "type": "Lecture"
+            }
+          },
+          "Thursday": {
+            "T1": null,
+            "T2": null,
+            "T3": null,
+            "T4": null,
+            "T5": null
+          },
+          "Friday": {
+            "T1": {
+              "subject_code": "SE102",
+              "subject_name": "Software Testing",
+              "teacher_id": "T002",
+              "teacher_name": "Mr. Hassan Khan",
+              "room_id": "SE102",
+              "room_name": "Lecture Hall 2",
+              "section_code": "SE-1A",
+              "department": "dept_002",
+              "type": "Lecture"
+            },
+            "T2": null,
+            "T3": null,
+            "T4": null,
+            "T5": null
+          }
+        },
+        "SE-1B": {
+          "Monday": {
+            "T1": null,
+            "T2": null,
+            "T3": null,
+            "T4": null,
+            "T5": null
+          },
+          "Tuesday": {
+            "T1": null,
+            "T2": null,
+            "T3": null,
+            "T4": null,
+            "T5": null
+          },
+          "Wednesday": {
+            "T1": null,
+            "T2": {
+              "subject_code": "SE103",
+              "subject_name": "DevOps and Cloud",
+              "teacher_id": "T003",
+              "teacher_name": "Dr. Zainab Ali",
+              "room_id": "SE101",
+              "room_name": "Lecture Hall 1",
+              "section_code": "SE-1B",
+              "department": "dept_002",
+              "type": "Lecture"
+            },
+            "T3": null,
+            "T4": null,
+            "T5": null
+          },
+          "Thursday": {
+            "T1": null,
+            "T2": null,
+            "T3": null,
+            "T4": {
+              "subject_code": "SE102",
+              "subject_name": "Software Testing",
+              "teacher_id": "T002",
+              "teacher_name": "Mr. Hassan Khan",
+              "room_id": "SE102",
+              "room_name": "Lecture Hall 2",
+              "section_code": "SE-1B",
+              "department": "dept_002",
+              "type": "Lecture"
+            },
+            "T5": null
+          },
+          "Friday": {
+            "T1": null,
+            "T2": null,
+            "T3": null,
+            "T4": null,
+            "T5": null
+          }
+        },
+        "SE-2A": {
+          "Monday": {
+            "T1": null,
+            "T2": null,
+            "T3": null,
+            "T4": null,
+            "T5": null
+          },
+          "Tuesday": {
+            "T1": null,
+            "T2": null,
+            "T3": null,
+            "T4": null,
+            "T5": null
+          },
+          "Wednesday": {
+            "T1": {
+              "subject_code": "SE101",
+              "subject_name": "Software Engineering Principles",
+              "teacher_id": "T001",
+              "teacher_name": "Dr. Sara Ahmed",
+              "room_id": "SE102",
+              "room_name": "Lecture Hall 2",
+              "section_code": "SE-2A",
+              "department": "dept_002",
+              "type": "Lecture"
+            },
+            "T2": null,
+            "T3": null,
+            "T4": null,
+            "T5": null
+          },
+          "Thursday": {
+            "T1": {
+              "subject_code": "SE102",
+              "subject_name": "Software Testing",
+              "teacher_id": "T002",
+              "teacher_name": "Mr. Hassan Khan",
+              "room_id": "SE102",
+              "room_name": "Lecture Hall 2",
+              "section_code": "SE-2A",
+              "department": "dept_002",
+              "type": "Lecture"
+            },
+            "T2": null,
+            "T3": null,
+            "T4": null,
+            "T5": null
+          },
+          "Friday": {
+            "T1": null,
+            "T2": null,
+            "T3": null,
+            "T4": {
+              "subject_code": "SE103",
+              "subject_name": "DevOps and Cloud",
+              "teacher_id": "T003",
+              "teacher_name": "Dr. Zainab Ali",
+              "room_id": "SE102",
+              "room_name": "Lecture Hall 2",
+              "section_code": "SE-2A",
+              "department": "dept_002",
+              "type": "Lecture"
+            },
+            "T5": null
+          }
+        },
+        "AI-1A": {
+          "Monday": {
+            "T1": null,
+            "T2": null,
+            "T3": null,
+            "T4": {
+              "subject_code": "AI103",
+              "subject_name": "Deep Learning",
+              "teacher_id": "T002",
+              "teacher_name": "Dr. Ayesha Siddiqui",
+              "room_id": "AI201",
+              "room_name": "GPU Lab",
+              "section_code": "AI-1A",
+              "department": "dept_003",
+              "type": "Lecture"
+            },
+            "T5": null
+          },
+          "Tuesday": {
+            "T1": null,
+            "T2": null,
+            "T3": {
+              "subject_code": "AI101",
+              "subject_name": "Introduction to AI",
+              "teacher_id": "T001",
+              "teacher_name": "Dr. Imran Khan",
+              "room_id": "AI101",
+              "room_name": "Lecture Hall 1",
+              "section_code": "AI-1A",
+              "department": "dept_003",
+              "type": "Lecture"
+            },
+            "T4": {
+              "subject_code": "AI102",
+              "subject_name": "Machine Learning",
+              "teacher_id": "T001",
+              "teacher_name": "Dr. Imran Khan",
+              "room_id": "AI201",
+              "room_name": "GPU Lab",
+              "section_code": "AI-1A",
+              "department": "dept_003",
+              "type": "Lecture"
+            },
+            "T5": null
+          },
+          "Wednesday": {
+            "T1": null,
+            "T2": null,
+            "T3": {
+              "subject_code": "AI202",
+              "subject_name": "DL Lab",
+              "teacher_id": "T002",
+              "teacher_name": "Dr. Ayesha Siddiqui",
+              "room_id": "AI201",
+              "room_name": "GPU Lab",
+              "section_code": "AI-1A",
+              "department": "dept_003",
+              "type": "Lab"
+            },
+            "T4": null,
+            "T5": null
+          },
+          "Thursday": {
+            "T1": null,
+            "T2": null,
+            "T3": null,
+            "T4": null,
+            "T5": null
+          },
+          "Friday": {
+            "T1": null,
+            "T2": null,
+            "T3": null,
+            "T4": {
+              "subject_code": "AI201",
+              "subject_name": "ML Lab",
+              "teacher_id": "T001",
+              "teacher_name": "Dr. Imran Khan",
+              "room_id": "AI201",
+              "room_name": "GPU Lab",
+              "section_code": "AI-1A",
+              "department": "dept_003",
+              "type": "Lab"
+            },
+            "T5": null
+          }
+        },
+        "AI-1B": {
+          "Monday": {
+            "T1": {
+              "subject_code": "AI102",
+              "subject_name": "Machine Learning",
+              "teacher_id": "T001",
+              "teacher_name": "Dr. Imran Khan",
+              "room_id": "AI101",
+              "room_name": "Lecture Hall 1",
+              "section_code": "AI-1B",
+              "department": "dept_003",
+              "type": "Lecture"
+            },
+            "T2": null,
+            "T3": null,
+            "T4": null,
+            "T5": null
+          },
+          "Tuesday": {
+            "T1": null,
+            "T2": null,
+            "T3": null,
+            "T4": null,
+            "T5": null
+          },
+          "Wednesday": {
+            "T1": null,
+            "T2": null,
+            "T3": null,
+            "T4": {
+              "subject_code": "AI101",
+              "subject_name": "Introduction to AI",
+              "teacher_id": "T001",
+              "teacher_name": "Dr. Imran Khan",
+              "room_id": "AI102",
+              "room_name": "Lecture Hall 2",
+              "section_code": "AI-1B",
+              "department": "dept_003",
+              "type": "Lecture"
+            },
+            "T5": null
+          },
+          "Thursday": {
+            "T1": null,
+            "T2": null,
+            "T3": {
+              "subject_code": "AI103",
+              "subject_name": "Deep Learning",
+              "teacher_id": "T002",
+              "teacher_name": "Dr. Ayesha Siddiqui",
+              "room_id": "AI101",
+              "room_name": "Lecture Hall 1",
+              "section_code": "AI-1B",
+              "department": "dept_003",
+              "type": "Lecture"
+            },
+            "T4": null,
+            "T5": null
+          },
+          "Friday": {
+            "T1": null,
+            "T2": null,
+            "T3": null,
+            "T4": null,
+            "T5": null
+          }
+        },
+        "AI-2A": {
+          "Monday": {
+            "T1": null,
+            "T2": null,
+            "T3": null,
+            "T4": null,
+            "T5": null
+          },
+          "Tuesday": {
+            "T1": null,
+            "T2": null,
+            "T3": null,
+            "T4": null,
+            "T5": null
+          },
+          "Wednesday": {
+            "T1": null,
+            "T2": null,
+            "T3": null,
+            "T4": null,
+            "T5": null
+          },
+          "Thursday": {
+            "T1": null,
+            "T2": null,
+            "T3": null,
+            "T4": null,
+            "T5": {
+              "subject_code": "AI102",
+              "subject_name": "Machine Learning",
+              "teacher_id": "T001",
+              "teacher_name": "Dr. Imran Khan",
+              "room_id": "AI102",
+              "room_name": "Lecture Hall 2",
+              "section_code": "AI-2A",
+              "department": "dept_003",
+              "type": "Lecture"
+            }
+          },
+          "Friday": {
+            "T1": null,
+            "T2": null,
+            "T3": {
+              "subject_code": "AI101",
+              "subject_name": "Introduction to AI",
+              "teacher_id": "T001",
+              "teacher_name": "Dr. Imran Khan",
+              "room_id": "AI101",
+              "room_name": "Lecture Hall 1",
+              "section_code": "AI-2A",
+              "department": "dept_003",
+              "type": "Lecture"
+            },
+            "T4": null,
+            "T5": {
+              "subject_code": "AI103",
+              "subject_name": "Deep Learning",
+              "teacher_id": "T002",
+              "teacher_name": "Dr. Ayesha Siddiqui",
+              "room_id": "AI102",
+              "room_name": "Lecture Hall 2",
+              "section_code": "AI-2A",
+              "department": "dept_003",
+              "type": "Lecture"
+            }
+          }
+        }
+      },
+      "scheduling_stats": {
+        "total_classes": 50,
+        "scheduled": 38,
+        "failed": 12,
+        "completion_rate": 76.0,
+        "duration": 0.007
+      }
+    },
+    {
+      "id": "uni_003",
+      "name": "FAST University",
+      "city": "Islamabad",
+      "established": 2026,
+      "created_at": "2026-06-06T14:56:58.920636",
+      "departments": [
+        {
+          "id": "dept_001",
+          "code": "CS",
+          "name": "Computer Science",
+          "building": "CS Building",
+          "sections": [
+            {
+              "code": "CS-1A",
+              "student_count": 30
+            },
+            {
+              "code": "CS-1B",
+              "student_count": 28
+            },
+            {
+              "code": "CS-2A",
+              "student_count": 32
+            },
+            {
+              "code": "CS-2B",
+              "student_count": 29
+            }
+          ],
+          "teachers": [
+            {
+              "id": "T001",
+              "name": "Dr. Ahmed Hassan",
+              "specialization": "Data Structures",
+              "max_hours": 24,
+              "department": "dept_001"
+            },
+            {
+              "id": "T002",
+              "name": "Dr. Fatima Khan",
+              "specialization": "Databases",
+              "max_hours": 22,
+              "department": "dept_001"
+            },
+            {
+              "id": "T003",
+              "name": "Mr. Ali Raza",
+              "specialization": "Web Development",
+              "max_hours": 20,
+              "department": "dept_001"
+            },
+            {
+              "id": "T004",
+              "name": "Dr. Hira Malik",
+              "specialization": "AI/ML",
+              "max_hours": 18,
+              "department": "dept_001"
+            }
+          ],
+          "rooms": [
+            {
+              "id": "CS101",
+              "name": "Lecture Hall 1",
+              "building": "CS Building",
+              "capacity": 50,
+              "type": "Lecture",
+              "department": "dept_001"
+            },
+            {
+              "id": "CS102",
+              "name": "Lecture Hall 2",
+              "building": "CS Building",
+              "capacity": 45,
+              "type": "Lecture",
+              "department": "dept_001"
+            },
+            {
+              "id": "CS201",
+              "name": "Lab 1",
+              "building": "CS Building",
+              "capacity": 30,
+              "type": "Lab",
+              "department": "dept_001"
+            },
+            {
+              "id": "CS202",
+              "name": "Lab 2",
+              "building": "CS Building",
+              "capacity": 30,
+              "type": "Lab",
+              "department": "dept_001"
+            }
+          ],
+          "subjects": [
+            {
+              "code": "CS101",
+              "name": "Data Structures",
+              "type": "Lecture",
+              "credits": 3,
+              "teacher_id": "T001",
+              "department": "dept_001"
+            },
+            {
+              "code": "CS102",
+              "name": "Database Management",
+              "type": "Lecture",
+              "credits": 3,
+              "teacher_id": "T002",
+              "department": "dept_001"
+            },
+            {
+              "code": "CS103",
+              "name": "Web Development",
+              "type": "Lecture",
+              "credits": 3,
+              "teacher_id": "T003",
+              "department": "dept_001"
+            },
+            {
+              "code": "CS201",
+              "name": "Programming Lab",
+              "type": "Lab",
+              "credits": 2,
+              "teacher_id": "T001",
+              "department": "dept_001"
+            },
+            {
+              "code": "CS202",
+              "name": "Database Lab",
+              "type": "Lab",
+              "credits": 2,
+              "teacher_id": "T002",
+              "department": "dept_001"
+            }
+          ]
+        },
+        {
+          "id": "dept_002",
+          "code": "SE",
+          "name": "Software Engineering",
+          "building": "SE Building",
+          "sections": [
+            {
+              "code": "SE-1A",
+              "student_count": 31
+            },
+            {
+              "code": "SE-1B",
+              "student_count": 30
+            },
+            {
+              "code": "SE-2A",
+              "student_count": 33
+            }
+          ],
+          "teachers": [
+            {
+              "id": "T001",
+              "name": "Dr. Sara Ahmed",
+              "specialization": "Software Design",
+              "max_hours": 24,
+              "department": "dept_002"
+            },
+            {
+              "id": "T002",
+              "name": "Mr. Hassan Khan",
+              "specialization": "Testing",
+              "max_hours": 22,
+              "department": "dept_002"
+            },
+            {
+              "id": "T003",
+              "name": "Dr. Zainab Ali",
+              "specialization": "DevOps",
+              "max_hours": 20,
+              "department": "dept_002"
+            }
+          ],
+          "rooms": [
+            {
+              "id": "SE101",
+              "name": "Lecture Hall 1",
+              "building": "SE Building",
+              "capacity": 55,
+              "type": "Lecture",
+              "department": "dept_002"
+            },
+            {
+              "id": "SE102",
+              "name": "Lecture Hall 2",
+              "building": "SE Building",
+              "capacity": 50,
+              "type": "Lecture",
+              "department": "dept_002"
+            },
+            {
+              "id": "SE201",
+              "name": "Lab 1",
+              "building": "SE Building",
+              "capacity": 28,
+              "type": "Lab",
+              "department": "dept_002"
+            },
+            {
+              "id": "SE202",
+              "name": "Lab 2",
+              "building": "SE Building",
+              "capacity": 28,
+              "type": "Lab",
+              "department": "dept_002"
+            }
+          ],
+          "subjects": [
+            {
+              "code": "SE101",
+              "name": "Software Engineering Principles",
+              "type": "Lecture",
+              "credits": 3,
+              "teacher_id": "T001",
+              "department": "dept_002"
+            },
+            {
+              "code": "SE102",
+              "name": "Software Testing",
+              "type": "Lecture",
+              "credits": 3,
+              "teacher_id": "T002",
+              "department": "dept_002"
+            },
+            {
+              "code": "SE103",
+              "name": "DevOps and Cloud",
+              "type": "Lecture",
+              "credits": 3,
+              "teacher_id": "T003",
+              "department": "dept_002"
+            },
+            {
+              "code": "SE201",
+              "name": "Design Lab",
+              "type": "Lab",
+              "credits": 2,
+              "teacher_id": "T001",
+              "department": "dept_002"
+            },
+            {
+              "code": "SE202",
+              "name": "Testing Lab",
+              "type": "Lab",
+              "credits": 2,
+              "teacher_id": "T002",
+              "department": "dept_002"
+            }
+          ]
+        },
+        {
+          "id": "dept_003",
+          "code": "AI",
+          "name": "Artificial Intelligence",
+          "building": "AI Building",
+          "sections": [
+            {
+              "code": "AI-1A",
+              "student_count": 25
+            },
+            {
+              "code": "AI-1B",
+              "student_count": 27
+            },
+            {
+              "code": "AI-2A",
+              "student_count": 26
+            }
+          ],
+          "teachers": [
+            {
+              "id": "T001",
+              "name": "Dr. Imran Khan",
+              "specialization": "Machine Learning",
+              "max_hours": 24,
+              "department": "dept_003"
+            },
+            {
+              "id": "T002",
+              "name": "Dr. Ayesha Siddiqui",
+              "specialization": "Deep Learning",
+              "max_hours": 22,
+              "department": "dept_003"
+            },
+            {
+              "id": "T003",
+              "name": "Mr. Bilal Ahmed",
+              "specialization": "NLP",
+              "max_hours": 20,
+              "department": "dept_003"
+            }
+          ],
+          "rooms": [
+            {
+              "id": "AI101",
+              "name": "Lecture Hall 1",
+              "building": "AI Building",
+              "capacity": 40,
+              "type": "Lecture",
+              "department": "dept_003"
+            },
+            {
+              "id": "AI102",
+              "name": "Lecture Hall 2",
+              "building": "AI Building",
+              "capacity": 40,
+              "type": "Lecture",
+              "department": "dept_003"
+            },
+            {
+              "id": "AI201",
+              "name": "GPU Lab",
+              "building": "AI Building",
+              "capacity": 25,
+              "type": "Lab",
+              "department": "dept_003"
+            },
+            {
+              "id": "AI202",
+              "name": "Research Lab",
+              "building": "AI Building",
+              "capacity": 20,
+              "type": "Lab",
+              "department": "dept_003"
+            }
+          ],
+          "subjects": [
+            {
+              "code": "AI101",
+              "name": "Introduction to AI",
+              "type": "Lecture",
+              "credits": 3,
+              "teacher_id": "T001",
+              "department": "dept_003"
+            },
+            {
+              "code": "AI102",
+              "name": "Machine Learning",
+              "type": "Lecture",
+              "credits": 3,
+              "teacher_id": "T001",
+              "department": "dept_003"
+            },
+            {
+              "code": "AI103",
+              "name": "Deep Learning",
+              "type": "Lecture",
+              "credits": 3,
+              "teacher_id": "T002",
+              "department": "dept_003"
+            },
+            {
+              "code": "AI201",
+              "name": "ML Lab",
+              "type": "Lab",
+              "credits": 2,
+              "teacher_id": "T001",
+              "department": "dept_003"
+            },
+            {
+              "code": "AI202",
+              "name": "DL Lab",
+              "type": "Lab",
+              "credits": 2,
+              "teacher_id": "T002",
+              "department": "dept_003"
+            }
+          ]
+        }
+      ],
+      "time_slots": [
+        {
+          "id": "T1",
+          "name": "09:00 - 10:30"
+        },
+        {
+          "id": "T2",
+          "name": "10:30 - 12:00"
+        },
+        {
+          "id": "T3",
+          "name": "12:00 - 01:30"
+        },
+        {
+          "id": "T4",
+          "name": "02:00 - 03:30"
+        },
+        {
+          "id": "T5",
+          "name": "03:30 - 05:00"
+        }
+      ],
+      "days": [
+        "Monday",
+        "Tuesday",
+        "Wednesday",
+        "Thursday",
+        "Friday"
+      ]
+    },
+    {
+      "id": "uni_004",
+      "name": "UMT  Lahore",
+      "city": "Lahore",
+      "established": 2026,
+      "created_at": "2026-06-06T15:17:25.183634",
+      "departments": [
+        {
+          "id": "dept_002",
+          "code": "RFT34WWE",
+          "name": "hgr",
+          "building": "gbfghbn",
+          "sections": [],
+          "teachers": [
+            {
+              "id": "T001",
+              "name": "rfu5y",
+              "specialization": "dfgyhty",
+              "max_hours": 4,
+              "department": "dept_002"
+            }
+          ],
+          "rooms": [],
+          "subjects": []
+        },
+        {
+          "id": "dept_003",
+          "code": "TEST",
+          "name": "Test Department",
+          "building": "Test Building",
+          "sections": [],
+          "teachers": [],
+          "rooms": [],
+          "subjects": []
+        }
+      ],
+      "time_slots": [
+        {
+          "id": "T1",
+          "name": "09:00 - 10:30"
+        },
+        {
+          "id": "T2",
+          "name": "10:30 - 12:00"
+        },
+        {
+          "id": "T3",
+          "name": "12:00 - 01:30"
+        },
+        {
+          "id": "T4",
+          "name": "02:00 - 03:30"
+        },
+        {
+          "id": "T5",
+          "name": "03:30 - 05:00"
+        }
+      ],
+      "days": [
+        "Monday",
+        "Tuesday",
+        "Wednesday",
+        "Thursday",
+        "Friday"
+      ],
+      "timetable": {},
+      "scheduling_stats": {
+        "total_classes": 0,
+        "scheduled": 0,
+        "failed": 0,
+        "completion_rate": 0,
+        "duration": 0.0
+      }
+    },
+    {
+      "id": "uni_005",
+      "name": "Test University",
+      "city": "Lahore",
+      "established": 2026,
+      "created_at": "2026-06-06T16:24:48.135793",
+      "departments": [
+        {
+          "id": "dept_001",
+          "code": "CS",
+          "name": "Computer Science",
+          "building": "CS Building",
+          "sections": [
+            {
+              "code": "CS-1A",
+              "student_count": 30
+            }
+          ],
+          "teachers": [
+            {
+              "id": "T001",
+              "name": "Dr. Ahmed",
+              "specialization": "Data Structures",
+              "max_hours": 24,
+              "department": "dept_001"
+            }
+          ],
+          "rooms": [
+            {
+              "id": "CS101",
+              "name": "CS Lab",
+              "building": "CS Building",
+              "capacity": 30,
+              "type": "Lab",
+              "department": "dept_001"
+            }
+          ],
+          "subjects": [
+            {
+              "code": "CS301",
+              "name": "Data Structures",
+              "type": "Lecture",
+              "credits": 3,
+              "teacher_id": "T001",
+              "department": "dept_001"
+            }
+          ]
+        }
+      ],
+      "time_slots": [
+        {
+          "id": "T1",
+          "name": "09:00 - 10:30"
+        },
+        {
+          "id": "T2",
+          "name": "10:30 - 12:00"
+        },
+        {
+          "id": "T3",
+          "name": "12:00 - 01:30"
+        },
+        {
+          "id": "T4",
+          "name": "02:00 - 03:30"
+        },
+        {
+          "id": "T5",
+          "name": "03:30 - 05:00"
+        }
+      ],
+      "days": [
+        "Monday",
+        "Tuesday",
+        "Wednesday",
+        "Thursday",
+        "Friday"
+      ]
+    },
+    {
+      "id": "uni_006",
+      "name": "COMSATS University Islamabad",
+      "city": "Islamabad",
+      "established": 2026,
+      "created_at": "2026-06-06T16:32:42.498282",
+      "departments": [
+        {
+          "id": "dept_001",
+          "code": "CS",
+          "name": "Computer Science",
+          "building": "Computer Science Block",
+          "sections": [
+            {
+              "code": "CS-1A",
+              "student_count": 35
+            },
+            {
+              "code": "CS-2A",
+              "student_count": 32
+            },
+            {
+              "code": "CS-3B",
+              "student_count": 38
+            },
+            {
+              "code": "CS-4A",
+              "student_count": 30
+            }
+          ],
+          "teachers": [
+            {
+              "id": "T001",
+              "name": "Dr. Muhammad Ali",
+              "specialization": "Data Science",
+              "max_hours": 22,
+              "department": "dept_001"
+            },
+            {
+              "id": "T002",
+              "name": "Prof. Ayesha Khan",
+              "specialization": "Artificial Intelligence",
+              "max_hours": 20,
+              "department": "dept_001"
+            },
+            {
+              "id": "T003",
+              "name": "Dr. Hassan Raza",
+              "specialization": "Computer Networks",
+              "max_hours": 21,
+              "department": "dept_001"
+            },
+            {
+              "id": "T004",
+              "name": "Prof. Sara Ahmed",
+              "specialization": "Database Systems",
+              "max_hours": 19,
+              "department": "dept_001"
+            }
+          ],
+          "rooms": [
+            {
+              "id": "CS101",
+              "name": "CS Lecture Hall 1",
+              "building": "Computer Science Block",
+              "capacity": 50,
+              "type": "Lecture",
+              "department": "dept_001"
+            },
+            {
+              "id": "CS102",
+              "name": "CS Lecture Hall 2",
+              "building": "Computer Science Block",
+              "capacity": 45,
+              "type": "Lecture",
+              "department": "dept_001"
+            },
+            {
+              "id": "CS103",
+              "name": "CS Lecture Hall 3",
+              "building": "Computer Science Block",
+              "capacity": 40,
+              "type": "Lecture",
+              "department": "dept_001"
+            },
+            {
+              "id": "CS-LAB1",
+              "name": "Programming Lab",
+              "building": "Computer Science Block",
+              "capacity": 30,
+              "type": "Lab",
+              "department": "dept_001"
+            },
+            {
+              "id": "CS-LAB2",
+              "name": "Database Lab",
+              "building": "Computer Science Block",
+              "capacity": 25,
+              "type": "Lab",
+              "department": "dept_001"
+            }
+          ],
+          "subjects": [
+            {
+              "code": "CS301",
+              "name": "Data Structures",
+              "type": "Lecture",
+              "credits": 3,
+              "teacher_id": "T001",
+              "department": "dept_001"
+            },
+            {
+              "code": "CS302",
+              "name": "Database Systems",
+              "type": "Lecture",
+              "credits": 3,
+              "teacher_id": "T004",
+              "department": "dept_001"
+            },
+            {
+              "code": "CS303",
+              "name": "Computer Networks",
+              "type": "Lecture",
+              "credits": 3,
+              "teacher_id": "T003",
+              "department": "dept_001"
+            },
+            {
+              "code": "CS304",
+              "name": "Artificial Intelligence",
+              "type": "Lecture",
+              "credits": 4,
+              "teacher_id": "T002",
+              "department": "dept_001"
+            },
+            {
+              "code": "CS305",
+              "name": "Programming Lab",
+              "type": "Lab",
+              "credits": 1,
+              "teacher_id": "T001",
+              "department": "dept_001"
+            }
+          ]
+        },
+        {
+          "id": "dept_002",
+          "code": "SE",
+          "name": "Software Engineering",
+          "building": "Software Engineering Block",
+          "sections": [
+            {
+              "code": "SE-1A",
+              "student_count": 34
+            },
+            {
+              "code": "SE-2B",
+              "student_count": 31
+            },
+            {
+              "code": "SE-3A",
+              "student_count": 37
+            },
+            {
+              "code": "SE-4B",
+              "student_count": 29
+            }
+          ],
+          "teachers": [
+            {
+              "id": "T001",
+              "name": "Dr. Bilal Ahmed",
+              "specialization": "Software Architecture",
+              "max_hours": 22,
+              "department": "dept_002"
+            },
+            {
+              "id": "T002",
+              "name": "Prof. Hina Malik",
+              "specialization": "Requirements Engineering",
+              "max_hours": 20,
+              "department": "dept_002"
+            },
+            {
+              "id": "T003",
+              "name": "Dr. Usman Tariq",
+              "specialization": "Software Testing",
+              "max_hours": 21,
+              "department": "dept_002"
+            },
+            {
+              "id": "T004",
+              "name": "Prof. Rabia Noor",
+              "specialization": "Agile Development",
+              "max_hours": 18,
+              "department": "dept_002"
+            }
+          ],
+          "rooms": [
+            {
+              "id": "SE201",
+              "name": "SE Lecture Hall 1",
+              "building": "Software Engineering Block",
+              "capacity": 50,
+              "type": "Lecture",
+              "department": "dept_002"
+            },
+            {
+              "id": "SE202",
+              "name": "SE Lecture Hall 2",
+              "building": "Software Engineering Block",
+              "capacity": 45,
+              "type": "Lecture",
+              "department": "dept_002"
+            },
+            {
+              "id": "SE203",
+              "name": "SE Lecture Hall 3",
+              "building": "Software Engineering Block",
+              "capacity": 40,
+              "type": "Lecture",
+              "department": "dept_002"
+            },
+            {
+              "id": "SE-LAB1",
+              "name": "Software Development Lab",
+              "building": "Software Engineering Block",
+              "capacity": 30,
+              "type": "Lab",
+              "department": "dept_002"
+            },
+            {
+              "id": "SE-LAB2",
+              "name": "Testing Lab",
+              "building": "Software Engineering Block",
+              "capacity": 25,
+              "type": "Lab",
+              "department": "dept_002"
+            }
+          ],
+          "subjects": [
+            {
+              "code": "SE301",
+              "name": "Software Engineering",
+              "type": "Lecture",
+              "credits": 3,
+              "teacher_id": "T001",
+              "department": "dept_002"
+            },
+            {
+              "code": "SE302",
+              "name": "Software Testing",
+              "type": "Lecture",
+              "credits": 3,
+              "teacher_id": "T003",
+              "department": "dept_002"
+            },
+            {
+              "code": "SE303",
+              "name": "Requirements Engineering",
+              "type": "Lecture",
+              "credits": 3,
+              "teacher_id": "T002",
+              "department": "dept_002"
+            },
+            {
+              "code": "SE304",
+              "name": "Agile Software Development",
+              "type": "Lecture",
+              "credits": 2,
+              "teacher_id": "T004",
+              "department": "dept_002"
+            },
+            {
+              "code": "SE305",
+              "name": "Software Development Lab",
+              "type": "Lab",
+              "credits": 1,
+              "teacher_id": "T001",
+              "department": "dept_002"
+            }
+          ]
+        },
+        {
+          "id": "dept_003",
+          "code": "AI",
+          "name": "Artificial Intelligence",
+          "building": "AI Innovation Center",
+          "sections": [
+            {
+              "code": "AI-1A",
+              "student_count": 33
+            },
+            {
+              "code": "AI-2A",
+              "student_count": 30
+            },
+            {
+              "code": "AI-3B",
+              "student_count": 36
+            },
+            {
+              "code": "AI-4A",
+              "student_count": 28
+            }
+          ],
+          "teachers": [
+            {
+              "id": "T001",
+              "name": "Dr. Fahad Iqbal",
+              "specialization": "Machine Learning",
+              "max_hours": 24,
+              "department": "dept_003"
+            },
+            {
+              "id": "T002",
+              "name": "Prof. Zainab Sheikh",
+              "specialization": "Deep Learning",
+              "max_hours": 22,
+              "department": "dept_003"
+            },
+            {
+              "id": "T003",
+              "name": "Dr. Kamran Yousaf",
+              "specialization": "Computer Vision",
+              "max_hours": 20,
+              "department": "dept_003"
+            },
+            {
+              "id": "T004",
+              "name": "Prof. Mehwish Tariq",
+              "specialization": "Natural Language Processing",
+              "max_hours": 19,
+              "department": "dept_003"
+            }
+          ],
+          "rooms": [
+            {
+              "id": "AI301",
+              "name": "AI Lecture Hall 1",
+              "building": "AI Innovation Center",
+              "capacity": 50,
+              "type": "Lecture",
+              "department": "dept_003"
+            },
+            {
+              "id": "AI302",
+              "name": "AI Lecture Hall 2",
+              "building": "AI Innovation Center",
+              "capacity": 45,
+              "type": "Lecture",
+              "department": "dept_003"
+            },
+            {
+              "id": "AI303",
+              "name": "AI Lecture Hall 3",
+              "building": "AI Innovation Center",
+              "capacity": 40,
+              "type": "Lecture",
+              "department": "dept_003"
+            },
+            {
+              "id": "AI-LAB1",
+              "name": "Machine Learning Lab",
+              "building": "AI Innovation Center",
+              "capacity": 30,
+              "type": "Lab",
+              "department": "dept_003"
+            },
+            {
+              "id": "AI-LAB2",
+              "name": "Vision Computing Lab",
+              "building": "AI Innovation Center",
+              "capacity": 25,
+              "type": "Lab",
+              "department": "dept_003"
+            }
+          ],
+          "subjects": [
+            {
+              "code": "AI301",
+              "name": "Machine Learning",
+              "type": "Lecture",
+              "credits": 4,
+              "teacher_id": "T001",
+              "department": "dept_003"
+            },
+            {
+              "code": "AI302",
+              "name": "Deep Learning",
+              "type": "Lecture",
+              "credits": 4,
+              "teacher_id": "T002",
+              "department": "dept_003"
+            },
+            {
+              "code": "AI303",
+              "name": "Computer Vision",
+              "type": "Lecture",
+              "credits": 3,
+              "teacher_id": "T003",
+              "department": "dept_003"
+            },
+            {
+              "code": "AI304",
+              "name": "Natural Language Processing",
+              "type": "Lecture",
+              "credits": 3,
+              "teacher_id": "T004",
+              "department": "dept_003"
+            },
+            {
+              "code": "AI305",
+              "name": "AI Lab",
+              "type": "Lab",
+              "credits": 1,
+              "teacher_id": "T001",
+              "department": "dept_003"
+            }
+          ]
+        },
+        {
+          "id": "dept_004",
+          "code": "EE",
+          "name": "Electrical Engineering",
+          "building": "Engineering Block",
+          "sections": [
+            {
+              "code": "EE-1A",
+              "student_count": 35
+            },
+            {
+              "code": "EE-2B",
+              "student_count": 32
+            },
+            {
+              "code": "EE-3A",
+              "student_count": 38
+            },
+            {
+              "code": "EE-4B",
+              "student_count": 27
+            }
+          ],
+          "teachers": [
+            {
+              "id": "T001",
+              "name": "Dr. Imran Khalid",
+              "specialization": "Power Systems",
+              "max_hours": 23,
+              "department": "dept_004"
+            },
+            {
+              "id": "T002",
+              "name": "Prof. Nida Aslam",
+              "specialization": "Electronics",
+              "max_hours": 20,
+              "department": "dept_004"
+            },
+            {
+              "id": "T003",
+              "name": "Dr. Adnan Farooq",
+              "specialization": "Control Systems",
+              "max_hours": 21,
+              "department": "dept_004"
+            },
+            {
+              "id": "T004",
+              "name": "Prof. Sana Javed",
+              "specialization": "Digital Signal Processing",
+              "max_hours": 18,
+              "department": "dept_004"
+            }
+          ],
+          "rooms": [
+            {
+              "id": "EE401",
+              "name": "EE Lecture Hall 1",
+              "building": "Engineering Block",
+              "capacity": 55,
+              "type": "Lecture",
+              "department": "dept_004"
+            },
+            {
+              "id": "EE402",
+              "name": "EE Lecture Hall 2",
+              "building": "Engineering Block",
+              "capacity": 50,
+              "type": "Lecture",
+              "department": "dept_004"
+            },
+            {
+              "id": "EE403",
+              "name": "EE Lecture Hall 3",
+              "building": "Engineering Block",
+              "capacity": 45,
+              "type": "Lecture",
+              "department": "dept_004"
+            },
+            {
+              "id": "EE-LAB1",
+              "name": "Electronics Lab",
+              "building": "Engineering Block",
+              "capacity": 30,
+              "type": "Lab",
+              "department": "dept_004"
+            },
+            {
+              "id": "EE-LAB2",
+              "name": "Power Systems Lab",
+              "building": "Engineering Block",
+              "capacity": 25,
+              "type": "Lab",
+              "department": "dept_004"
+            }
+          ],
+          "subjects": [
+            {
+              "code": "EE301",
+              "name": "Circuit Analysis",
+              "type": "Lecture",
+              "credits": 3,
+              "teacher_id": "T002",
+              "department": "dept_004"
+            },
+            {
+              "code": "EE302",
+              "name": "Power Systems",
+              "type": "Lecture",
+              "credits": 4,
+              "teacher_id": "T001",
+              "department": "dept_004"
+            },
+            {
+              "code": "EE303",
+              "name": "Control Systems",
+              "type": "Lecture",
+              "credits": 3,
+              "teacher_id": "T003",
+              "department": "dept_004"
+            },
+            {
+              "code": "EE304",
+              "name": "Digital Signal Processing",
+              "type": "Lecture",
+              "credits": 3,
+              "teacher_id": "T004",
+              "department": "dept_004"
+            },
+            {
+              "code": "EE305",
+              "name": "Electronics Lab",
+              "type": "Lab",
+              "credits": 1,
+              "teacher_id": "T002",
+              "department": "dept_004"
+            }
+          ]
+        },
+        {
+          "id": "dept_005",
+          "code": "BBA",
+          "name": "Business Administration",
+          "building": "Business Studies Block",
+          "sections": [
+            {
+              "code": "BBA-1A",
+              "student_count": 40
+            },
+            {
+              "code": "BBA-2A",
+              "student_count": 36
+            },
+            {
+              "code": "BBA-3B",
+              "student_count": 34
+            },
+            {
+              "code": "BBA-4A",
+              "student_count": 30
+            }
+          ],
+          "teachers": [
+            {
+              "id": "T001",
+              "name": "Dr. Ahmed Rauf",
+              "specialization": "Marketing Management",
+              "max_hours": 22,
+              "department": "dept_005"
+            },
+            {
+              "id": "T002",
+              "name": "Prof. Maryam Khan",
+              "specialization": "Human Resource Management",
+              "max_hours": 20,
+              "department": "dept_005"
+            },
+            {
+              "id": "T003",
+              "name": "Dr. Shahid Mehmood",
+              "specialization": "Finance",
+              "max_hours": 21,
+              "department": "dept_005"
+            },
+            {
+              "id": "T004",
+              "name": "Prof. Huma Tariq",
+              "specialization": "Business Analytics",
+              "max_hours": 19,
+              "department": "dept_005"
+            }
+          ],
+          "rooms": [
+            {
+              "id": "BBA501",
+              "name": "BBA Lecture Hall 1",
+              "building": "Business Studies Block",
+              "capacity": 60,
+              "type": "Lecture",
+              "department": "dept_005"
+            },
+            {
+              "id": "BBA502",
+              "name": "BBA Lecture Hall 2",
+              "building": "Business Studies Block",
+              "capacity": 50,
+              "type": "Lecture",
+              "department": "dept_005"
+            },
+            {
+              "id": "BBA503",
+              "name": "BBA Lecture Hall 3",
+              "building": "Business Studies Block",
+              "capacity": 45,
+              "type": "Lecture",
+              "department": "dept_005"
+            },
+            {
+              "id": "BBA-LAB1",
+              "name": "Business Analytics Lab",
+              "building": "Business Studies Block",
+              "capacity": 30,
+              "type": "Lab",
+              "department": "dept_005"
+            },
+            {
+              "id": "BBA-LAB2",
+              "name": "Management Information Lab",
+              "building": "Business Studies Block",
+              "capacity": 25,
+              "type": "Lab",
+              "department": "dept_005"
+            }
+          ],
+          "subjects": [
+            {
+              "code": "BBA301",
+              "name": "Principles of Marketing",
+              "type": "Lecture",
+              "credits": 3,
+              "teacher_id": "T001",
+              "department": "dept_005"
+            },
+            {
+              "code": "BBA302",
+              "name": "Human Resource Management",
+              "type": "Lecture",
+              "credits": 3,
+              "teacher_id": "T002",
+              "department": "dept_005"
+            },
+            {
+              "code": "BBA303",
+              "name": "Financial Management",
+              "type": "Lecture",
+              "credits": 4,
+              "teacher_id": "T003",
+              "department": "dept_005"
+            },
+            {
+              "code": "BBA304",
+              "name": "Business Analytics",
+              "type": "Lecture",
+              "credits": 3,
+              "teacher_id": "T004",
+              "department": "dept_005"
+            },
+            {
+              "code": "BBA305",
+              "name": "Business Analytics Lab",
+              "type": "Lab",
+              "credits": 1,
+              "teacher_id": "T004",
+              "department": "dept_005"
+            }
+          ]
+        },
+        {
+          "id": "dept_006",
+          "code": "CS",
+          "name": "Computer Science",
+          "building": "Computer Science Block",
+          "sections": [],
+          "teachers": [],
+          "rooms": [],
+          "subjects": []
+        }
+      ],
+      "time_slots": [
+        {
+          "id": "T1",
+          "name": "09:00 - 10:30"
+        },
+        {
+          "id": "T2",
+          "name": "10:30 - 12:00"
+        },
+        {
+          "id": "T3",
+          "name": "12:00 - 01:30"
+        },
+        {
+          "id": "T4",
+          "name": "02:00 - 03:30"
+        },
+        {
+          "id": "T5",
+          "name": "03:30 - 05:00"
+        }
+      ],
+      "days": [
+        "Monday",
+        "Tuesday",
+        "Wednesday",
+        "Thursday",
+        "Friday"
+      ],
+      "timetable": {
+        "CS-1A": {
+          "Monday": {
+            "T1": {
+              "subject_code": "CS303",
+              "subject_name": "Computer Networks",
+              "teacher_id": "T003",
+              "teacher_name": "Dr. Hassan Raza",
+              "room_id": "CS101",
+              "room_name": "CS Lecture Hall 1",
+              "section_code": "CS-1A",
+              "department": "dept_001",
+              "type": "Lecture"
+            },
+            "T2": {
+              "subject_code": "CS302",
+              "subject_name": "Database Systems",
+              "teacher_id": "T004",
+              "teacher_name": "Prof. Sara Ahmed",
+              "room_id": "CS102",
+              "room_name": "CS Lecture Hall 2",
+              "section_code": "CS-1A",
+              "department": "dept_001",
+              "type": "Lecture"
+            },
+            "T3": null,
+            "T4": {
+              "subject_code": "CS304",
+              "subject_name": "Artificial Intelligence",
+              "teacher_id": "T002",
+              "teacher_name": "Prof. Ayesha Khan",
+              "room_id": "CS103",
+              "room_name": "CS Lecture Hall 3",
+              "section_code": "CS-1A",
+              "department": "dept_001",
+              "type": "Lecture"
+            },
+            "T5": null
+          },
+          "Tuesday": {
+            "T1": null,
+            "T2": null,
+            "T3": null,
+            "T4": null,
+            "T5": null
+          },
+          "Wednesday": {
+            "T1": null,
+            "T2": null,
+            "T3": null,
+            "T4": null,
+            "T5": null
+          },
+          "Thursday": {
+            "T1": null,
+            "T2": null,
+            "T3": null,
+            "T4": {
+              "subject_code": "CS301",
+              "subject_name": "Data Structures",
+              "teacher_id": "T001",
+              "teacher_name": "Dr. Muhammad Ali",
+              "room_id": "CS103",
+              "room_name": "CS Lecture Hall 3",
+              "section_code": "CS-1A",
+              "department": "dept_001",
+              "type": "Lecture"
+            },
+            "T5": null
+          },
+          "Friday": {
+            "T1": null,
+            "T2": null,
+            "T3": null,
+            "T4": null,
+            "T5": null
+          }
+        },
+        "CS-2A": {
+          "Monday": {
+            "T1": null,
+            "T2": null,
+            "T3": null,
+            "T4": null,
+            "T5": null
+          },
+          "Tuesday": {
+            "T1": null,
+            "T2": null,
+            "T3": null,
+            "T4": null,
+            "T5": null
+          },
+          "Wednesday": {
+            "T1": null,
+            "T2": null,
+            "T3": null,
+            "T4": null,
+            "T5": null
+          },
+          "Thursday": {
+            "T1": null,
+            "T2": null,
+            "T3": null,
+            "T4": null,
+            "T5": null
+          },
+          "Friday": {
+            "T1": {
+              "subject_code": "CS304",
+              "subject_name": "Artificial Intelligence",
+              "teacher_id": "T002",
+              "teacher_name": "Prof. Ayesha Khan",
+              "room_id": "CS102",
+              "room_name": "CS Lecture Hall 2",
+              "section_code": "CS-2A",
+              "department": "dept_001",
+              "type": "Lecture"
+            },
+            "T2": {
+              "subject_code": "CS302",
+              "subject_name": "Database Systems",
+              "teacher_id": "T004",
+              "teacher_name": "Prof. Sara Ahmed",
+              "room_id": "CS103",
+              "room_name": "CS Lecture Hall 3",
+              "section_code": "CS-2A",
+              "department": "dept_001",
+              "type": "Lecture"
+            },
+            "T3": {
+              "subject_code": "CS301",
+              "subject_name": "Data Structures",
+              "teacher_id": "T001",
+              "teacher_name": "Dr. Muhammad Ali",
+              "room_id": "CS101",
+              "room_name": "CS Lecture Hall 1",
+              "section_code": "CS-2A",
+              "department": "dept_001",
+              "type": "Lecture"
+            },
+            "T4": null,
+            "T5": {
+              "subject_code": "CS303",
+              "subject_name": "Computer Networks",
+              "teacher_id": "T003",
+              "teacher_name": "Dr. Hassan Raza",
+              "room_id": "CS103",
+              "room_name": "CS Lecture Hall 3",
+              "section_code": "CS-2A",
+              "department": "dept_001",
+              "type": "Lecture"
+            }
+          }
+        },
+        "CS-3B": {
+          "Monday": {
+            "T1": null,
+            "T2": null,
+            "T3": null,
+            "T4": null,
+            "T5": null
+          },
+          "Tuesday": {
+            "T1": null,
+            "T2": null,
+            "T3": null,
+            "T4": {
+              "subject_code": "CS304",
+              "subject_name": "Artificial Intelligence",
+              "teacher_id": "T002",
+              "teacher_name": "Prof. Ayesha Khan",
+              "room_id": "CS102",
+              "room_name": "CS Lecture Hall 2",
+              "section_code": "CS-3B",
+              "department": "dept_001",
+              "type": "Lecture"
+            },
+            "T5": null
+          },
+          "Wednesday": {
+            "T1": null,
+            "T2": null,
+            "T3": null,
+            "T4": null,
+            "T5": null
+          },
+          "Thursday": {
+            "T1": null,
+            "T2": null,
+            "T3": null,
+            "T4": null,
+            "T5": {
+              "subject_code": "CS301",
+              "subject_name": "Data Structures",
+              "teacher_id": "T001",
+              "teacher_name": "Dr. Muhammad Ali",
+              "room_id": "CS103",
+              "room_name": "CS Lecture Hall 3",
+              "section_code": "CS-3B",
+              "department": "dept_001",
+              "type": "Lecture"
+            }
+          },
+          "Friday": {
+            "T1": {
+              "subject_code": "CS303",
+              "subject_name": "Computer Networks",
+              "teacher_id": "T003",
+              "teacher_name": "Dr. Hassan Raza",
+              "room_id": "CS101",
+              "room_name": "CS Lecture Hall 1",
+              "section_code": "CS-3B",
+              "department": "dept_001",
+              "type": "Lecture"
+            },
+            "T2": null,
+            "T3": null,
+            "T4": {
+              "subject_code": "CS302",
+              "subject_name": "Database Systems",
+              "teacher_id": "T004",
+              "teacher_name": "Prof. Sara Ahmed",
+              "room_id": "CS101",
+              "room_name": "CS Lecture Hall 1",
+              "section_code": "CS-3B",
+              "department": "dept_001",
+              "type": "Lecture"
+            },
+            "T5": null
+          }
+        },
+        "CS-4A": {
+          "Monday": {
+            "T1": null,
+            "T2": null,
+            "T3": null,
+            "T4": null,
+            "T5": null
+          },
+          "Tuesday": {
+            "T1": null,
+            "T2": null,
+            "T3": {
+              "subject_code": "CS304",
+              "subject_name": "Artificial Intelligence",
+              "teacher_id": "T002",
+              "teacher_name": "Prof. Ayesha Khan",
+              "room_id": "CS-LAB1",
+              "room_name": "Programming Lab",
+              "section_code": "CS-4A",
+              "department": "dept_001",
+              "type": "Lecture"
+            },
+            "T4": {
+              "subject_code": "CS302",
+              "subject_name": "Database Systems",
+              "teacher_id": "T004",
+              "teacher_name": "Prof. Sara Ahmed",
+              "room_id": "CS103",
+              "room_name": "CS Lecture Hall 3",
+              "section_code": "CS-4A",
+              "department": "dept_001",
+              "type": "Lecture"
+            },
+            "T5": null
+          },
+          "Wednesday": {
+            "T1": null,
+            "T2": null,
+            "T3": null,
+            "T4": null,
+            "T5": {
+              "subject_code": "CS305",
+              "subject_name": "Programming Lab",
+              "teacher_id": "T001",
+              "teacher_name": "Dr. Muhammad Ali",
+              "room_id": "CS-LAB1",
+              "room_name": "Programming Lab",
+              "section_code": "CS-4A",
+              "department": "dept_001",
+              "type": "Lab"
+            }
+          },
+          "Thursday": {
+            "T1": null,
+            "T2": null,
+            "T3": null,
+            "T4": null,
+            "T5": null
+          },
+          "Friday": {
+            "T1": {
+              "subject_code": "CS301",
+              "subject_name": "Data Structures",
+              "teacher_id": "T001",
+              "teacher_name": "Dr. Muhammad Ali",
+              "room_id": "CS-LAB1",
+              "room_name": "Programming Lab",
+              "section_code": "CS-4A",
+              "department": "dept_001",
+              "type": "Lecture"
+            },
+            "T2": null,
+            "T3": null,
+            "T4": null,
+            "T5": null
+          }
+        },
+        "SE-1A": {
+          "Monday": {
+            "T1": null,
+            "T2": null,
+            "T3": null,
+            "T4": null,
+            "T5": null
+          },
+          "Tuesday": {
+            "T1": null,
+            "T2": null,
+            "T3": null,
+            "T4": null,
+            "T5": {
+              "subject_code": "SE302",
+              "subject_name": "Software Testing",
+              "teacher_id": "T003",
+              "teacher_name": "Dr. Usman Tariq",
+              "room_id": "SE202",
+              "room_name": "SE Lecture Hall 2",
+              "section_code": "SE-1A",
+              "department": "dept_002",
+              "type": "Lecture"
+            }
+          },
+          "Wednesday": {
+            "T1": null,
+            "T2": null,
+            "T3": null,
+            "T4": null,
+            "T5": null
+          },
+          "Thursday": {
+            "T1": null,
+            "T2": {
+              "subject_code": "SE301",
+              "subject_name": "Software Engineering",
+              "teacher_id": "T001",
+              "teacher_name": "Dr. Bilal Ahmed",
+              "room_id": "SE201",
+              "room_name": "SE Lecture Hall 1",
+              "section_code": "SE-1A",
+              "department": "dept_002",
+              "type": "Lecture"
+            },
+            "T3": null,
+            "T4": null,
+            "T5": null
+          },
+          "Friday": {
+            "T1": {
+              "subject_code": "SE303",
+              "subject_name": "Requirements Engineering",
+              "teacher_id": "T002",
+              "teacher_name": "Prof. Hina Malik",
+              "room_id": "SE203",
+              "room_name": "SE Lecture Hall 3",
+              "section_code": "SE-1A",
+              "department": "dept_002",
+              "type": "Lecture"
+            },
+            "T2": null,
+            "T3": null,
+            "T4": null,
+            "T5": null
+          }
+        },
+        "SE-2B": {
+          "Monday": {
+            "T1": null,
+            "T2": null,
+            "T3": null,
+            "T4": {
+              "subject_code": "SE303",
+              "subject_name": "Requirements Engineering",
+              "teacher_id": "T002",
+              "teacher_name": "Prof. Hina Malik",
+              "room_id": "SE201",
+              "room_name": "SE Lecture Hall 1",
+              "section_code": "SE-2B",
+              "department": "dept_002",
+              "type": "Lecture"
+            },
+            "T5": null
+          },
+          "Tuesday": {
+            "T1": null,
+            "T2": null,
+            "T3": null,
+            "T4": null,
+            "T5": null
+          },
+          "Wednesday": {
+            "T1": null,
+            "T2": null,
+            "T3": null,
+            "T4": null,
+            "T5": null
+          },
+          "Thursday": {
+            "T1": {
+              "subject_code": "SE301",
+              "subject_name": "Software Engineering",
+              "teacher_id": "T001",
+              "teacher_name": "Dr. Bilal Ahmed",
+              "room_id": "SE201",
+              "room_name": "SE Lecture Hall 1",
+              "section_code": "SE-2B",
+              "department": "dept_002",
+              "type": "Lecture"
+            },
+            "T2": null,
+            "T3": {
+              "subject_code": "SE304",
+              "subject_name": "Agile Software Development",
+              "teacher_id": "T004",
+              "teacher_name": "Prof. Rabia Noor",
+              "room_id": "SE203",
+              "room_name": "SE Lecture Hall 3",
+              "section_code": "SE-2B",
+              "department": "dept_002",
+              "type": "Lecture"
+            },
+            "T4": {
+              "subject_code": "SE302",
+              "subject_name": "Software Testing",
+              "teacher_id": "T003",
+              "teacher_name": "Dr. Usman Tariq",
+              "room_id": "SE203",
+              "room_name": "SE Lecture Hall 3",
+              "section_code": "SE-2B",
+              "department": "dept_002",
+              "type": "Lecture"
+            },
+            "T5": null
+          },
+          "Friday": {
+            "T1": null,
+            "T2": null,
+            "T3": null,
+            "T4": null,
+            "T5": null
+          }
+        },
+        "SE-3A": {
+          "Monday": {
+            "T1": null,
+            "T2": null,
+            "T3": null,
+            "T4": {
+              "subject_code": "SE301",
+              "subject_name": "Software Engineering",
+              "teacher_id": "T001",
+              "teacher_name": "Dr. Bilal Ahmed",
+              "room_id": "SE202",
+              "room_name": "SE Lecture Hall 2",
+              "section_code": "SE-3A",
+              "department": "dept_002",
+              "type": "Lecture"
+            },
+            "T5": null
+          },
+          "Tuesday": {
+            "T1": null,
+            "T2": null,
+            "T3": null,
+            "T4": null,
+            "T5": null
+          },
+          "Wednesday": {
+            "T1": null,
+            "T2": {
+              "subject_code": "SE303",
+              "subject_name": "Requirements Engineering",
+              "teacher_id": "T002",
+              "teacher_name": "Prof. Hina Malik",
+              "room_id": "SE202",
+              "room_name": "SE Lecture Hall 2",
+              "section_code": "SE-3A",
+              "department": "dept_002",
+              "type": "Lecture"
+            },
+            "T3": null,
+            "T4": null,
+            "T5": null
+          },
+          "Thursday": {
+            "T1": null,
+            "T2": null,
+            "T3": null,
+            "T4": null,
+            "T5": null
+          },
+          "Friday": {
+            "T1": null,
+            "T2": null,
+            "T3": {
+              "subject_code": "SE302",
+              "subject_name": "Software Testing",
+              "teacher_id": "T003",
+              "teacher_name": "Dr. Usman Tariq",
+              "room_id": "SE201",
+              "room_name": "SE Lecture Hall 1",
+              "section_code": "SE-3A",
+              "department": "dept_002",
+              "type": "Lecture"
+            },
+            "T4": null,
+            "T5": null
+          }
+        },
+        "SE-4B": {
+          "Monday": {
+            "T1": null,
+            "T2": null,
+            "T3": null,
+            "T4": null,
+            "T5": null
+          },
+          "Tuesday": {
+            "T1": null,
+            "T2": null,
+            "T3": null,
+            "T4": null,
+            "T5": null
+          },
+          "Wednesday": {
+            "T1": null,
+            "T2": null,
+            "T3": null,
+            "T4": null,
+            "T5": null
+          },
+          "Thursday": {
+            "T1": null,
+            "T2": null,
+            "T3": null,
+            "T4": {
+              "subject_code": "SE301",
+              "subject_name": "Software Engineering",
+              "teacher_id": "T001",
+              "teacher_name": "Dr. Bilal Ahmed",
+              "room_id": "SE203",
+              "room_name": "SE Lecture Hall 3",
+              "section_code": "SE-4B",
+              "department": "dept_002",
+              "type": "Lecture"
+            },
+            "T5": null
+          },
+          "Friday": {
+            "T1": {
+              "subject_code": "SE302",
+              "subject_name": "Software Testing",
+              "teacher_id": "T003",
+              "teacher_name": "Dr. Usman Tariq",
+              "room_id": "SE-LAB1",
+              "room_name": "Software Development Lab",
+              "section_code": "SE-4B",
+              "department": "dept_002",
+              "type": "Lecture"
+            },
+            "T2": {
+              "subject_code": "SE303",
+              "subject_name": "Requirements Engineering",
+              "teacher_id": "T002",
+              "teacher_name": "Prof. Hina Malik",
+              "room_id": "SE202",
+              "room_name": "SE Lecture Hall 2",
+              "section_code": "SE-4B",
+              "department": "dept_002",
+              "type": "Lecture"
+            },
+            "T3": null,
+            "T4": null,
+            "T5": {
+              "subject_code": "SE305",
+              "subject_name": "Software Development Lab",
+              "teacher_id": "T001",
+              "teacher_name": "Dr. Bilal Ahmed",
+              "room_id": "SE-LAB1",
+              "room_name": "Software Development Lab",
+              "section_code": "SE-4B",
+              "department": "dept_002",
+              "type": "Lab"
+            }
+          }
+        },
+        "AI-1A": {
+          "Monday": {
+            "T1": {
+              "subject_code": "AI303",
+              "subject_name": "Computer Vision",
+              "teacher_id": "T003",
+              "teacher_name": "Dr. Kamran Yousaf",
+              "room_id": "AI301",
+              "room_name": "AI Lecture Hall 1",
+              "section_code": "AI-1A",
+              "department": "dept_003",
+              "type": "Lecture"
+            },
+            "T2": {
+              "subject_code": "AI302",
+              "subject_name": "Deep Learning",
+              "teacher_id": "T002",
+              "teacher_name": "Prof. Zainab Sheikh",
+              "room_id": "AI301",
+              "room_name": "AI Lecture Hall 1",
+              "section_code": "AI-1A",
+              "department": "dept_003",
+              "type": "Lecture"
+            },
+            "T3": null,
+            "T4": null,
+            "T5": null
+          },
+          "Tuesday": {
+            "T1": {
+              "subject_code": "AI304",
+              "subject_name": "Natural Language Processing",
+              "teacher_id": "T004",
+              "teacher_name": "Prof. Mehwish Tariq",
+              "room_id": "AI303",
+              "room_name": "AI Lecture Hall 3",
+              "section_code": "AI-1A",
+              "department": "dept_003",
+              "type": "Lecture"
+            },
+            "T2": null,
+            "T3": null,
+            "T4": null,
+            "T5": null
+          },
+          "Wednesday": {
+            "T1": null,
+            "T2": null,
+            "T3": null,
+            "T4": null,
+            "T5": null
+          },
+          "Thursday": {
+            "T1": null,
+            "T2": null,
+            "T3": null,
+            "T4": {
+              "subject_code": "AI301",
+              "subject_name": "Machine Learning",
+              "teacher_id": "T001",
+              "teacher_name": "Dr. Fahad Iqbal",
+              "room_id": "AI303",
+              "room_name": "AI Lecture Hall 3",
+              "section_code": "AI-1A",
+              "department": "dept_003",
+              "type": "Lecture"
+            },
+            "T5": null
+          },
+          "Friday": {
+            "T1": null,
+            "T2": null,
+            "T3": null,
+            "T4": null,
+            "T5": null
+          }
+        },
+        "AI-2A": {
+          "Monday": {
+            "T1": null,
+            "T2": null,
+            "T3": null,
+            "T4": {
+              "subject_code": "AI303",
+              "subject_name": "Computer Vision",
+              "teacher_id": "T003",
+              "teacher_name": "Dr. Kamran Yousaf",
+              "room_id": "AI302",
+              "room_name": "AI Lecture Hall 2",
+              "section_code": "AI-2A",
+              "department": "dept_003",
+              "type": "Lecture"
+            },
+            "T5": {
+              "subject_code": "AI301",
+              "subject_name": "Machine Learning",
+              "teacher_id": "T001",
+              "teacher_name": "Dr. Fahad Iqbal",
+              "room_id": "AI-LAB1",
+              "room_name": "Machine Learning Lab",
+              "section_code": "AI-2A",
+              "department": "dept_003",
+              "type": "Lecture"
+            }
+          },
+          "Tuesday": {
+            "T1": null,
+            "T2": null,
+            "T3": null,
+            "T4": null,
+            "T5": null
+          },
+          "Wednesday": {
+            "T1": null,
+            "T2": null,
+            "T3": null,
+            "T4": {
+              "subject_code": "AI302",
+              "subject_name": "Deep Learning",
+              "teacher_id": "T002",
+              "teacher_name": "Prof. Zainab Sheikh",
+              "room_id": "AI302",
+              "room_name": "AI Lecture Hall 2",
+              "section_code": "AI-2A",
+              "department": "dept_003",
+              "type": "Lecture"
+            },
+            "T5": null
+          },
+          "Thursday": {
+            "T1": {
+              "subject_code": "AI305",
+              "subject_name": "AI Lab",
+              "teacher_id": "T001",
+              "teacher_name": "Dr. Fahad Iqbal",
+              "room_id": "AI-LAB1",
+              "room_name": "Machine Learning Lab",
+              "section_code": "AI-2A",
+              "department": "dept_003",
+              "type": "Lab"
+            },
+            "T2": null,
+            "T3": null,
+            "T4": null,
+            "T5": null
+          },
+          "Friday": {
+            "T1": null,
+            "T2": null,
+            "T3": null,
+            "T4": null,
+            "T5": {
+              "subject_code": "AI304",
+              "subject_name": "Natural Language Processing",
+              "teacher_id": "T004",
+              "teacher_name": "Prof. Mehwish Tariq",
+              "room_id": "AI302",
+              "room_name": "AI Lecture Hall 2",
+              "section_code": "AI-2A",
+              "department": "dept_003",
+              "type": "Lecture"
+            }
+          }
+        },
+        "AI-3B": {
+          "Monday": {
+            "T1": null,
+            "T2": {
+              "subject_code": "AI301",
+              "subject_name": "Machine Learning",
+              "teacher_id": "T001",
+              "teacher_name": "Dr. Fahad Iqbal",
+              "room_id": "AI303",
+              "room_name": "AI Lecture Hall 3",
+              "section_code": "AI-3B",
+              "department": "dept_003",
+              "type": "Lecture"
+            },
+            "T3": null,
+            "T4": null,
+            "T5": {
+              "subject_code": "AI304",
+              "subject_name": "Natural Language Processing",
+              "teacher_id": "T004",
+              "teacher_name": "Prof. Mehwish Tariq",
+              "room_id": "AI301",
+              "room_name": "AI Lecture Hall 1",
+              "section_code": "AI-3B",
+              "department": "dept_003",
+              "type": "Lecture"
+            }
+          },
+          "Tuesday": {
+            "T1": null,
+            "T2": null,
+            "T3": null,
+            "T4": null,
+            "T5": {
+              "subject_code": "AI302",
+              "subject_name": "Deep Learning",
+              "teacher_id": "T002",
+              "teacher_name": "Prof. Zainab Sheikh",
+              "room_id": "AI302",
+              "room_name": "AI Lecture Hall 2",
+              "section_code": "AI-3B",
+              "department": "dept_003",
+              "type": "Lecture"
+            }
+          },
+          "Wednesday": {
+            "T1": null,
+            "T2": null,
+            "T3": null,
+            "T4": null,
+            "T5": null
+          },
+          "Thursday": {
+            "T1": null,
+            "T2": null,
+            "T3": null,
+            "T4": null,
+            "T5": {
+              "subject_code": "AI303",
+              "subject_name": "Computer Vision",
+              "teacher_id": "T003",
+              "teacher_name": "Dr. Kamran Yousaf",
+              "room_id": "AI302",
+              "room_name": "AI Lecture Hall 2",
+              "section_code": "AI-3B",
+              "department": "dept_003",
+              "type": "Lecture"
+            }
+          },
+          "Friday": {
+            "T1": null,
+            "T2": null,
+            "T3": null,
+            "T4": null,
+            "T5": null
+          }
+        },
+        "AI-4A": {
+          "Monday": {
+            "T1": null,
+            "T2": {
+              "subject_code": "AI304",
+              "subject_name": "Natural Language Processing",
+              "teacher_id": "T004",
+              "teacher_name": "Prof. Mehwish Tariq",
+              "room_id": "AI303",
+              "room_name": "AI Lecture Hall 3",
+              "section_code": "AI-4A",
+              "department": "dept_003",
+              "type": "Lecture"
+            },
+            "T3": null,
+            "T4": null,
+            "T5": null
+          },
+          "Tuesday": {
+            "T1": null,
+            "T2": null,
+            "T3": {
+              "subject_code": "AI301",
+              "subject_name": "Machine Learning",
+              "teacher_id": "T001",
+              "teacher_name": "Dr. Fahad Iqbal",
+              "room_id": "AI303",
+              "room_name": "AI Lecture Hall 3",
+              "section_code": "AI-4A",
+              "department": "dept_003",
+              "type": "Lecture"
+            },
+            "T4": {
+              "subject_code": "AI302",
+              "subject_name": "Deep Learning",
+              "teacher_id": "T002",
+              "teacher_name": "Prof. Zainab Sheikh",
+              "room_id": "AI302",
+              "room_name": "AI Lecture Hall 2",
+              "section_code": "AI-4A",
+              "department": "dept_003",
+              "type": "Lecture"
+            },
+            "T5": null
+          },
+          "Wednesday": {
+            "T1": {
+              "subject_code": "AI305",
+              "subject_name": "AI Lab",
+              "teacher_id": "T001",
+              "teacher_name": "Dr. Fahad Iqbal",
+              "room_id": "AI-LAB1",
+              "room_name": "Machine Learning Lab",
+              "section_code": "AI-4A",
+              "department": "dept_003",
+              "type": "Lab"
+            },
+            "T2": null,
+            "T3": null,
+            "T4": null,
+            "T5": null
+          },
+          "Thursday": {
+            "T1": null,
+            "T2": {
+              "subject_code": "AI303",
+              "subject_name": "Computer Vision",
+              "teacher_id": "T003",
+              "teacher_name": "Dr. Kamran Yousaf",
+              "room_id": "AI302",
+              "room_name": "AI Lecture Hall 2",
+              "section_code": "AI-4A",
+              "department": "dept_003",
+              "type": "Lecture"
+            },
+            "T3": null,
+            "T4": null,
+            "T5": null
+          },
+          "Friday": {
+            "T1": null,
+            "T2": null,
+            "T3": null,
+            "T4": null,
+            "T5": null
+          }
+        },
+        "EE-1A": {
+          "Monday": {
+            "T1": null,
+            "T2": null,
+            "T3": null,
+            "T4": null,
+            "T5": {
+              "subject_code": "EE302",
+              "subject_name": "Power Systems",
+              "teacher_id": "T001",
+              "teacher_name": "Dr. Imran Khalid",
+              "room_id": "EE401",
+              "room_name": "EE Lecture Hall 1",
+              "section_code": "EE-1A",
+              "department": "dept_004",
+              "type": "Lecture"
+            }
+          },
+          "Tuesday": {
+            "T1": null,
+            "T2": null,
+            "T3": {
+              "subject_code": "EE304",
+              "subject_name": "Digital Signal Processing",
+              "teacher_id": "T004",
+              "teacher_name": "Prof. Sana Javed",
+              "room_id": "EE401",
+              "room_name": "EE Lecture Hall 1",
+              "section_code": "EE-1A",
+              "department": "dept_004",
+              "type": "Lecture"
+            },
+            "T4": null,
+            "T5": null
+          },
+          "Wednesday": {
+            "T1": null,
+            "T2": {
+              "subject_code": "EE303",
+              "subject_name": "Control Systems",
+              "teacher_id": "T003",
+              "teacher_name": "Dr. Adnan Farooq",
+              "room_id": "EE401",
+              "room_name": "EE Lecture Hall 1",
+              "section_code": "EE-1A",
+              "department": "dept_004",
+              "type": "Lecture"
+            },
+            "T3": null,
+            "T4": null,
+            "T5": null
+          },
+          "Thursday": {
+            "T1": null,
+            "T2": null,
+            "T3": null,
+            "T4": null,
+            "T5": null
+          },
+          "Friday": {
+            "T1": null,
+            "T2": null,
+            "T3": null,
+            "T4": null,
+            "T5": {
+              "subject_code": "EE301",
+              "subject_name": "Circuit Analysis",
+              "teacher_id": "T002",
+              "teacher_name": "Prof. Nida Aslam",
+              "room_id": "EE401",
+              "room_name": "EE Lecture Hall 1",
+              "section_code": "EE-1A",
+              "department": "dept_004",
+              "type": "Lecture"
+            }
+          }
+        },
+        "EE-2B": {
+          "Monday": {
+            "T1": null,
+            "T2": null,
+            "T3": null,
+            "T4": null,
+            "T5": null
+          },
+          "Tuesday": {
+            "T1": null,
+            "T2": null,
+            "T3": null,
+            "T4": null,
+            "T5": null
+          },
+          "Wednesday": {
+            "T1": null,
+            "T2": null,
+            "T3": null,
+            "T4": null,
+            "T5": {
+              "subject_code": "EE304",
+              "subject_name": "Digital Signal Processing",
+              "teacher_id": "T004",
+              "teacher_name": "Prof. Sana Javed",
+              "room_id": "EE403",
+              "room_name": "EE Lecture Hall 3",
+              "section_code": "EE-2B",
+              "department": "dept_004",
+              "type": "Lecture"
+            }
+          },
+          "Thursday": {
+            "T1": null,
+            "T2": null,
+            "T3": null,
+            "T4": {
+              "subject_code": "EE301",
+              "subject_name": "Circuit Analysis",
+              "teacher_id": "T002",
+              "teacher_name": "Prof. Nida Aslam",
+              "room_id": "EE401",
+              "room_name": "EE Lecture Hall 1",
+              "section_code": "EE-2B",
+              "department": "dept_004",
+              "type": "Lecture"
+            },
+            "T5": null
+          },
+          "Friday": {
+            "T1": null,
+            "T2": null,
+            "T3": null,
+            "T4": null,
+            "T5": {
+              "subject_code": "EE303",
+              "subject_name": "Control Systems",
+              "teacher_id": "T003",
+              "teacher_name": "Dr. Adnan Farooq",
+              "room_id": "EE402",
+              "room_name": "EE Lecture Hall 2",
+              "section_code": "EE-2B",
+              "department": "dept_004",
+              "type": "Lecture"
+            }
+          }
+        },
+        "EE-3A": {
+          "Monday": {
+            "T1": {
+              "subject_code": "EE301",
+              "subject_name": "Circuit Analysis",
+              "teacher_id": "T002",
+              "teacher_name": "Prof. Nida Aslam",
+              "room_id": "EE401",
+              "room_name": "EE Lecture Hall 1",
+              "section_code": "EE-3A",
+              "department": "dept_004",
+              "type": "Lecture"
+            },
+            "T2": {
+              "subject_code": "EE303",
+              "subject_name": "Control Systems",
+              "teacher_id": "T003",
+              "teacher_name": "Dr. Adnan Farooq",
+              "room_id": "EE402",
+              "room_name": "EE Lecture Hall 2",
+              "section_code": "EE-3A",
+              "department": "dept_004",
+              "type": "Lecture"
+            },
+            "T3": null,
+            "T4": null,
+            "T5": null
+          },
+          "Tuesday": {
+            "T1": null,
+            "T2": {
+              "subject_code": "EE304",
+              "subject_name": "Digital Signal Processing",
+              "teacher_id": "T004",
+              "teacher_name": "Prof. Sana Javed",
+              "room_id": "EE402",
+              "room_name": "EE Lecture Hall 2",
+              "section_code": "EE-3A",
+              "department": "dept_004",
+              "type": "Lecture"
+            },
+            "T3": null,
+            "T4": null,
+            "T5": null
+          },
+          "Wednesday": {
+            "T1": null,
+            "T2": {
+              "subject_code": "EE302",
+              "subject_name": "Power Systems",
+              "teacher_id": "T001",
+              "teacher_name": "Dr. Imran Khalid",
+              "room_id": "EE402",
+              "room_name": "EE Lecture Hall 2",
+              "section_code": "EE-3A",
+              "department": "dept_004",
+              "type": "Lecture"
+            },
+            "T3": null,
+            "T4": null,
+            "T5": null
+          },
+          "Thursday": {
+            "T1": null,
+            "T2": null,
+            "T3": null,
+            "T4": null,
+            "T5": null
+          },
+          "Friday": {
+            "T1": null,
+            "T2": null,
+            "T3": null,
+            "T4": null,
+            "T5": null
+          }
+        },
+        "EE-4B": {
+          "Monday": {
+            "T1": null,
+            "T2": null,
+            "T3": null,
+            "T4": null,
+            "T5": null
+          },
+          "Tuesday": {
+            "T1": null,
+            "T2": null,
+            "T3": {
+              "subject_code": "EE302",
+              "subject_name": "Power Systems",
+              "teacher_id": "T001",
+              "teacher_name": "Dr. Imran Khalid",
+              "room_id": "EE401",
+              "room_name": "EE Lecture Hall 1",
+              "section_code": "EE-4B",
+              "department": "dept_004",
+              "type": "Lecture"
+            },
+            "T4": {
+              "subject_code": "EE303",
+              "subject_name": "Control Systems",
+              "teacher_id": "T003",
+              "teacher_name": "Dr. Adnan Farooq",
+              "room_id": "EE-LAB1",
+              "room_name": "Electronics Lab",
+              "section_code": "EE-4B",
+              "department": "dept_004",
+              "type": "Lecture"
+            },
+            "T5": null
+          },
+          "Wednesday": {
+            "T1": null,
+            "T2": {
+              "subject_code": "EE304",
+              "subject_name": "Digital Signal Processing",
+              "teacher_id": "T004",
+              "teacher_name": "Prof. Sana Javed",
+              "room_id": "EE403",
+              "room_name": "EE Lecture Hall 3",
+              "section_code": "EE-4B",
+              "department": "dept_004",
+              "type": "Lecture"
+            },
+            "T3": null,
+            "T4": null,
+            "T5": null
+          },
+          "Thursday": {
+            "T1": {
+              "subject_code": "EE305",
+              "subject_name": "Electronics Lab",
+              "teacher_id": "T002",
+              "teacher_name": "Prof. Nida Aslam",
+              "room_id": "EE-LAB1",
+              "room_name": "Electronics Lab",
+              "section_code": "EE-4B",
+              "department": "dept_004",
+              "type": "Lab"
+            },
+            "T2": null,
+            "T3": null,
+            "T4": null,
+            "T5": null
+          },
+          "Friday": {
+            "T1": null,
+            "T2": null,
+            "T3": null,
+            "T4": null,
+            "T5": null
+          }
+        },
+        "BBA-1A": {
+          "Monday": {
+            "T1": null,
+            "T2": null,
+            "T3": null,
+            "T4": null,
+            "T5": null
+          },
+          "Tuesday": {
+            "T1": null,
+            "T2": null,
+            "T3": null,
+            "T4": null,
+            "T5": null
+          },
+          "Wednesday": {
+            "T1": null,
+            "T2": null,
+            "T3": {
+              "subject_code": "BBA301",
+              "subject_name": "Principles of Marketing",
+              "teacher_id": "T001",
+              "teacher_name": "Dr. Ahmed Rauf",
+              "room_id": "BBA501",
+              "room_name": "BBA Lecture Hall 1",
+              "section_code": "BBA-1A",
+              "department": "dept_005",
+              "type": "Lecture"
+            },
+            "T4": null,
+            "T5": null
+          },
+          "Thursday": {
+            "T1": {
+              "subject_code": "BBA303",
+              "subject_name": "Financial Management",
+              "teacher_id": "T003",
+              "teacher_name": "Dr. Shahid Mehmood",
+              "room_id": "BBA502",
+              "room_name": "BBA Lecture Hall 2",
+              "section_code": "BBA-1A",
+              "department": "dept_005",
+              "type": "Lecture"
+            },
+            "T2": null,
+            "T3": null,
+            "T4": null,
+            "T5": null
+          },
+          "Friday": {
+            "T1": null,
+            "T2": null,
+            "T3": null,
+            "T4": {
+              "subject_code": "BBA302",
+              "subject_name": "Human Resource Management",
+              "teacher_id": "T002",
+              "teacher_name": "Prof. Maryam Khan",
+              "room_id": "BBA502",
+              "room_name": "BBA Lecture Hall 2",
+              "section_code": "BBA-1A",
+              "department": "dept_005",
+              "type": "Lecture"
+            },
+            "T5": {
+              "subject_code": "BBA304",
+              "subject_name": "Business Analytics",
+              "teacher_id": "T004",
+              "teacher_name": "Prof. Huma Tariq",
+              "room_id": "BBA502",
+              "room_name": "BBA Lecture Hall 2",
+              "section_code": "BBA-1A",
+              "department": "dept_005",
+              "type": "Lecture"
+            }
+          }
+        },
+        "BBA-2A": {
+          "Monday": {
+            "T1": null,
+            "T2": null,
+            "T3": null,
+            "T4": {
+              "subject_code": "BBA304",
+              "subject_name": "Business Analytics",
+              "teacher_id": "T004",
+              "teacher_name": "Prof. Huma Tariq",
+              "room_id": "BBA501",
+              "room_name": "BBA Lecture Hall 1",
+              "section_code": "BBA-2A",
+              "department": "dept_005",
+              "type": "Lecture"
+            },
+            "T5": null
+          },
+          "Tuesday": {
+            "T1": null,
+            "T2": null,
+            "T3": null,
+            "T4": null,
+            "T5": null
+          },
+          "Wednesday": {
+            "T1": null,
+            "T2": null,
+            "T3": null,
+            "T4": null,
+            "T5": null
+          },
+          "Thursday": {
+            "T1": {
+              "subject_code": "BBA302",
+              "subject_name": "Human Resource Management",
+              "teacher_id": "T002",
+              "teacher_name": "Prof. Maryam Khan",
+              "room_id": "BBA503",
+              "room_name": "BBA Lecture Hall 3",
+              "section_code": "BBA-2A",
+              "department": "dept_005",
+              "type": "Lecture"
+            },
+            "T2": {
+              "subject_code": "BBA301",
+              "subject_name": "Principles of Marketing",
+              "teacher_id": "T001",
+              "teacher_name": "Dr. Ahmed Rauf",
+              "room_id": "BBA501",
+              "room_name": "BBA Lecture Hall 1",
+              "section_code": "BBA-2A",
+              "department": "dept_005",
+              "type": "Lecture"
+            },
+            "T3": null,
+            "T4": null,
+            "T5": null
+          },
+          "Friday": {
+            "T1": null,
+            "T2": null,
+            "T3": {
+              "subject_code": "BBA303",
+              "subject_name": "Financial Management",
+              "teacher_id": "T003",
+              "teacher_name": "Dr. Shahid Mehmood",
+              "room_id": "BBA501",
+              "room_name": "BBA Lecture Hall 1",
+              "section_code": "BBA-2A",
+              "department": "dept_005",
+              "type": "Lecture"
+            },
+            "T4": null,
+            "T5": null
+          }
+        },
+        "BBA-3B": {
+          "Monday": {
+            "T1": {
+              "subject_code": "BBA303",
+              "subject_name": "Financial Management",
+              "teacher_id": "T003",
+              "teacher_name": "Dr. Shahid Mehmood",
+              "room_id": "BBA501",
+              "room_name": "BBA Lecture Hall 1",
+              "section_code": "BBA-3B",
+              "department": "dept_005",
+              "type": "Lecture"
+            },
+            "T2": null,
+            "T3": null,
+            "T4": null,
+            "T5": null
+          },
+          "Tuesday": {
+            "T1": null,
+            "T2": null,
+            "T3": null,
+            "T4": null,
+            "T5": null
+          },
+          "Wednesday": {
+            "T1": null,
+            "T2": null,
+            "T3": null,
+            "T4": null,
+            "T5": null
+          },
+          "Thursday": {
+            "T1": null,
+            "T2": null,
+            "T3": {
+              "subject_code": "BBA304",
+              "subject_name": "Business Analytics",
+              "teacher_id": "T004",
+              "teacher_name": "Prof. Huma Tariq",
+              "room_id": "BBA501",
+              "room_name": "BBA Lecture Hall 1",
+              "section_code": "BBA-3B",
+              "department": "dept_005",
+              "type": "Lecture"
+            },
+            "T4": null,
+            "T5": null
+          },
+          "Friday": {
+            "T1": null,
+            "T2": null,
+            "T3": {
+              "subject_code": "BBA301",
+              "subject_name": "Principles of Marketing",
+              "teacher_id": "T001",
+              "teacher_name": "Dr. Ahmed Rauf",
+              "room_id": "BBA502",
+              "room_name": "BBA Lecture Hall 2",
+              "section_code": "BBA-3B",
+              "department": "dept_005",
+              "type": "Lecture"
+            },
+            "T4": null,
+            "T5": null
+          }
+        },
+        "BBA-4A": {
+          "Monday": {
+            "T1": null,
+            "T2": null,
+            "T3": null,
+            "T4": null,
+            "T5": null
+          },
+          "Tuesday": {
+            "T1": null,
+            "T2": null,
+            "T3": null,
+            "T4": null,
+            "T5": null
+          },
+          "Wednesday": {
+            "T1": null,
+            "T2": null,
+            "T3": null,
+            "T4": null,
+            "T5": null
+          },
+          "Thursday": {
+            "T1": {
+              "subject_code": "BBA301",
+              "subject_name": "Principles of Marketing",
+              "teacher_id": "T001",
+              "teacher_name": "Dr. Ahmed Rauf",
+              "room_id": "BBA503",
+              "room_name": "BBA Lecture Hall 3",
+              "section_code": "BBA-4A",
+              "department": "dept_005",
+              "type": "Lecture"
+            },
+            "T2": {
+              "subject_code": "BBA305",
+              "subject_name": "Business Analytics Lab",
+              "teacher_id": "T004",
+              "teacher_name": "Prof. Huma Tariq",
+              "room_id": "BBA-LAB1",
+              "room_name": "Business Analytics Lab",
+              "section_code": "BBA-4A",
+              "department": "dept_005",
+              "type": "Lab"
+            },
+            "T3": {
+              "subject_code": "BBA303",
+              "subject_name": "Financial Management",
+              "teacher_id": "T003",
+              "teacher_name": "Dr. Shahid Mehmood",
+              "room_id": "BBA501",
+              "room_name": "BBA Lecture Hall 1",
+              "section_code": "BBA-4A",
+              "department": "dept_005",
+              "type": "Lecture"
+            },
+            "T4": {
+              "subject_code": "BBA302",
+              "subject_name": "Human Resource Management",
+              "teacher_id": "T002",
+              "teacher_name": "Prof. Maryam Khan",
+              "room_id": "BBA502",
+              "room_name": "BBA Lecture Hall 2",
+              "section_code": "BBA-4A",
+              "department": "dept_005",
+              "type": "Lecture"
+            },
+            "T5": null
+          },
+          "Friday": {
+            "T1": null,
+            "T2": null,
+            "T3": null,
+            "T4": {
+              "subject_code": "BBA304",
+              "subject_name": "Business Analytics",
+              "teacher_id": "T004",
+              "teacher_name": "Prof. Huma Tariq",
+              "room_id": "BBA-LAB1",
+              "room_name": "Business Analytics Lab",
+              "section_code": "BBA-4A",
+              "department": "dept_005",
+              "type": "Lecture"
+            },
+            "T5": null
+          }
+        }
+      },
+      "scheduling_stats": {
+        "total_classes": 100,
+        "scheduled": 86,
+        "failed": 14,
+        "completion_rate": 86.0,
+        "duration": 0.011
+      }
+    }
+  ]
+}

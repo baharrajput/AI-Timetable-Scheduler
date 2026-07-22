@@ -1,0 +1,287 @@
+{% extends "base.html" %}
+{% block title %}Free Slots — {{ university.name }}{% endblock %}
+
+{% block extra_css %}
+<style>
+  .filter-bar{background:#fff;border-radius:12px;padding:20px;box-shadow:0 4px 15px rgba(0,0,0,.08);margin-bottom:24px;}
+  .filter-bar label{font-weight:600;font-size:.85rem;color:#555;margin-bottom:4px;display:block;}
+
+  /* Summary grid */
+  .slot-matrix{display:grid;gap:8px;margin-bottom:24px;}
+  .slot-matrix.days-5{grid-template-columns:140px repeat(5,1fr);}
+  .slot-matrix.days-4{grid-template-columns:140px repeat(4,1fr);}
+  .slot-matrix.days-6{grid-template-columns:140px repeat(6,1fr);}
+
+  .mat-header{background:linear-gradient(90deg,#1e3a5f,#2d5a8c);color:#fff;
+              font-weight:600;padding:10px 8px;text-align:center;border-radius:6px;font-size:.85rem;}
+  .mat-time{background:#f0f4ff;font-weight:600;padding:10px 8px;border-radius:6px;
+            font-size:.8rem;color:#1e3a5f;display:flex;align-items:center;justify-content:center;text-align:center;}
+  .mat-cell{border-radius:8px;padding:8px;cursor:pointer;transition:.2s;text-align:center;font-size:.78rem;
+            border:2px solid transparent;}
+  .mat-cell:hover{transform:scale(1.04);box-shadow:0 4px 12px rgba(0,0,0,.15);}
+  .mat-cell.selected{border-color:#f59e0b!important;box-shadow:0 0 0 3px rgba(245,158,11,.3);}
+
+  .cell-full  {background:#fce8e8;color:#b91c1c;}
+  .cell-busy  {background:#fef3c7;color:#92400e;}
+  .cell-half  {background:#e0f2fe;color:#075985;}
+  .cell-free  {background:#d1fae5;color:#065f46;}
+
+  .cell-count{font-size:1.1rem;font-weight:800;display:block;}
+  .cell-label{font-size:.68rem;opacity:.8;}
+
+  /* Detail panel */
+  .detail-panel{background:#fff;border-radius:12px;padding:24px;box-shadow:0 4px 15px rgba(0,0,0,.08);}
+  .detail-panel h5{font-weight:700;margin-bottom:16px;}
+
+  .entity-list{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:8px;}
+  .e-badge{padding:6px 14px;border-radius:20px;font-size:.82rem;font-weight:600;}
+  .e-teacher{background:#dbeafe;color:#1e40af;}
+  .e-section{background:#d1fae5;color:#065f46;}
+  .e-room   {background:#fef3c7;color:#92400e;}
+  .e-room-lab{background:#fce7f3;color:#9d174d;}
+
+  .no-data-sm{text-align:center;padding:20px;color:#888;font-size:.9rem;}
+  .legend{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:16px;font-size:.8rem;}
+  .legend-dot{width:14px;height:14px;border-radius:4px;display:inline-block;margin-right:4px;vertical-align:middle;}
+
+  .section-tab{cursor:pointer;padding:8px 16px;border-radius:20px;font-size:.83rem;font-weight:600;
+               background:#f0f4ff;color:#1e3a5f;border:2px solid #dce7ff;margin:3px;}
+  .section-tab.active{background:#1e3a5f;color:#fff;}
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="container-fluid">
+
+  <!-- Header -->
+  <div class="row mb-4">
+    <div class="col-lg-7">
+      <h1 class="page-title"><i class="fas fa-user-clock"></i> Free Slots</h1>
+      <p class="page-subtitle">{{ university.name }} — see who is free at each time slot</p>
+    </div>
+    <div class="col-lg-5 text-lg-end d-flex gap-2 justify-content-lg-end align-items-start flex-wrap">
+      <a href="/api/download-timetable/{{ university.id }}" class="btn btn-warning">
+        <i class="fas fa-download"></i> Download Timetable
+      </a>
+      <a href="/view-schedule/{{ university.id }}" class="btn btn-primary">
+        <i class="fas fa-calendar-week"></i> View Schedule
+      </a>
+      <a href="/university/{{ university.id }}" class="btn btn-outline-secondary">
+        <i class="fas fa-arrow-left"></i> Back
+      </a>
+    </div>
+  </div>
+
+  {% if not has_schedule %}
+  <div class="card"><div class="card-body text-center py-5">
+    <i class="fas fa-calendar-times fa-4x text-muted mb-3" style="opacity:.3"></i>
+    <h5>No schedule generated yet</h5>
+    <a href="/schedule" class="btn btn-primary mt-2"><i class="fas fa-magic"></i> Generate Schedule</a>
+  </div></div>
+
+  {% else %}
+
+  <!-- Filter (view mode) -->
+  <div class="filter-bar mb-3">
+    <div class="row g-3 align-items-end">
+      <div class="col-sm-4">
+        <label><i class="fas fa-filter"></i> Show details for</label>
+        <div class="d-flex gap-2 flex-wrap mt-1">
+          <span class="section-tab active" onclick="setView('teachers',this)">Teachers</span>
+          <span class="section-tab" onclick="setView('sections',this)">Sections</span>
+          <span class="section-tab" onclick="setView('rooms',this)">Rooms</span>
+        </div>
+      </div>
+      <div class="col-sm-4">
+        <label><i class="fas fa-info-circle"></i> Legend</label>
+        <div class="legend mt-1">
+          <span><span class="legend-dot" style="background:#d1fae5"></span>All free</span>
+          <span><span class="legend-dot" style="background:#e0f2fe"></span>Mostly free</span>
+          <span><span class="legend-dot" style="background:#fef3c7"></span>Mostly busy</span>
+          <span><span class="legend-dot" style="background:#fce8e8"></span>All busy</span>
+        </div>
+      </div>
+      <div class="col-sm-4 text-end">
+        <small class="text-muted">Click any cell to see details</small>
+      </div>
+    </div>
+  </div>
+
+  <!-- Matrix grid (filled by JS) -->
+  <div id="matrixWrap" class="mb-4">
+    <div class="text-center py-4"><i class="fas fa-spinner fa-spin fa-2x text-muted"></i></div>
+  </div>
+
+  <!-- Detail panel (hidden until cell clicked) -->
+  <div class="detail-panel" id="detailPanel" style="display:none;">
+    <h5 id="detailTitle"><i class="fas fa-info-circle"></i> Details</h5>
+    <div class="row g-3">
+      <div class="col-md-4">
+        <div class="card h-100">
+          <div class="card-header" style="font-size:.9rem;padding:12px 16px;">
+            <i class="fas fa-chalkboard-user text-primary"></i>
+            Free Teachers <span class="badge bg-primary ms-1" id="cntT">0</span>
+          </div>
+          <div class="card-body" id="listTeachers">
+            <div class="no-data-sm">—</div>
+          </div>
+        </div>
+      </div>
+      <div class="col-md-4">
+        <div class="card h-100">
+          <div class="card-header" style="font-size:.9rem;padding:12px 16px;">
+            <i class="fas fa-layer-group text-success"></i>
+            Free Sections <span class="badge bg-success ms-1" id="cntS">0</span>
+          </div>
+          <div class="card-body" id="listSections">
+            <div class="no-data-sm">—</div>
+          </div>
+        </div>
+      </div>
+      <div class="col-md-4">
+        <div class="card h-100">
+          <div class="card-header" style="font-size:.9rem;padding:12px 16px;">
+            <i class="fas fa-door-open text-warning"></i>
+            Free Rooms <span class="badge bg-warning ms-1" id="cntR">0</span>
+          </div>
+          <div class="card-body" id="listRooms">
+            <div class="no-data-sm">—</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  {% endif %}
+</div>
+{% endblock %}
+
+{% block extra_js %}
+{% if has_schedule %}
+<script>
+const UNI_ID   = '{{ university.id }}';
+const UNI_DAYS = {{ university.days | tojson }};
+let freeData   = null;
+let totals     = {};
+let currentView = 'teachers';   // teachers | sections | rooms
+
+async function loadData() {
+  try {
+    const d = await apiCall(`/api/free-slots/${UNI_ID}`);
+    freeData = d.free_data;
+    totals   = d.totals;
+    renderMatrix(d.days, d.time_slots);
+  } catch(e) {
+    document.getElementById('matrixWrap').innerHTML =
+      '<div class="alert alert-danger">Error loading data.</div>';
+  }
+}
+
+function cellClass(data) {
+  const frac = data.free_section_count / Math.max(totals.sections, 1);
+  if (frac >= 0.9) return 'cell-free';
+  if (frac >= 0.5) return 'cell-half';
+  if (frac >= 0.1) return 'cell-busy';
+  return 'cell-full';
+}
+
+function renderMatrix(days, slots) {
+  const n = days.length;
+  const cls = `slot-matrix days-${n}`;
+  let html = `<div class="${cls}">`;
+
+  // Header row
+  html += '<div class="mat-time" style="background:#f0f4ff;font-weight:700;color:#1e3a5f;">Time Slot</div>';
+  days.forEach(d => { html += `<div class="mat-header">${d}</div>`; });
+
+  // Data rows
+  slots.forEach(slot => {
+    html += `<div class="mat-time">${slot.name}</div>`;
+    days.forEach(day => {
+      const cell = freeData[day][slot.id];
+      const cc   = cellClass(cell);
+      const val  = currentView === 'teachers' ? cell.free_teacher_count
+                 : currentView === 'sections' ? cell.free_section_count
+                 : cell.free_room_count;
+      const tot  = currentView === 'teachers' ? totals.teachers
+                 : currentView === 'sections' ? totals.sections
+                 : totals.rooms;
+      html += `<div class="mat-cell ${cc}"
+                    onclick="showDetail('${day}','${slot.id}','${slot.name}')">
+                 <span class="cell-count">${val}/${tot}</span>
+                 <span class="cell-label">free</span>
+               </div>`;
+    });
+  });
+  html += '</div>';
+  document.getElementById('matrixWrap').innerHTML = html;
+}
+
+function showDetail(day, slotId, slotName) {
+  // Highlight selected cell
+  document.querySelectorAll('.mat-cell').forEach(c => c.classList.remove('selected'));
+  event.currentTarget.classList.add('selected');
+
+  const cell = freeData[day][slotId];
+  document.getElementById('detailTitle').innerHTML =
+    `<i class="fas fa-info-circle text-primary"></i> ${day} &mdash; ${slotName}`;
+
+  // Teachers
+  const tList = document.getElementById('listTeachers');
+  document.getElementById('cntT').textContent = cell.free_teachers.length;
+  if (cell.free_teachers.length === 0) {
+    tList.innerHTML = '<div class="no-data-sm">All teachers busy</div>';
+  } else {
+    tList.innerHTML = '<div class="entity-list">' +
+      cell.free_teachers.map(t =>
+        `<span class="e-badge e-teacher"><i class="fas fa-user"></i> ${t.name}
+         <small class="opacity-75 ms-1">(${t.dept})</small></span>`
+      ).join('') + '</div>';
+  }
+
+  // Sections
+  const sList = document.getElementById('listSections');
+  document.getElementById('cntS').textContent = cell.free_sections.length;
+  if (cell.free_sections.length === 0) {
+    sList.innerHTML = '<div class="no-data-sm">All sections busy</div>';
+  } else {
+    sList.innerHTML = '<div class="entity-list">' +
+      cell.free_sections.map(s =>
+        `<span class="e-badge e-section">${s.code}
+         <small class="opacity-75 ms-1">(${s.dept})</small></span>`
+      ).join('') + '</div>';
+  }
+
+  // Rooms
+  const rList = document.getElementById('listRooms');
+  document.getElementById('cntR').textContent = cell.free_rooms.length;
+  if (cell.free_rooms.length === 0) {
+    rList.innerHTML = '<div class="no-data-sm">All rooms busy</div>';
+  } else {
+    rList.innerHTML = '<div class="entity-list">' +
+      cell.free_rooms.map(r =>
+        `<span class="e-badge ${r.type==='Lab'?'e-room-lab':'e-room'}">
+           <i class="fas fa-door-open"></i> ${r.name}
+           <small class="opacity-75 ms-1">${r.type} · cap ${r.capacity}</small>
+         </span>`
+      ).join('') + '</div>';
+  }
+
+  document.getElementById('detailPanel').style.display = 'block';
+  document.getElementById('detailPanel').scrollIntoView({behavior:'smooth', block:'nearest'});
+}
+
+function setView(view, el) {
+  currentView = view;
+  document.querySelectorAll('.section-tab').forEach(t => t.classList.remove('active'));
+  el.classList.add('active');
+  if (freeData) {
+    const slots = Object.keys(freeData[UNI_DAYS[0]] || {}).map(id => ({id}));
+    renderMatrix(UNI_DAYS, {{ university.time_slots | tojson }});
+  }
+}
+
+loadData();
+</script>
+{% endif %}
+{% endblock %}

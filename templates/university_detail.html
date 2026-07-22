@@ -1,0 +1,797 @@
+{% extends "base.html" %}
+{% block title %}{{ university.name }} - Manage{% endblock %}
+
+{% block extra_css %}
+<style>
+  .nav-pills .nav-link { color:#333; border-radius:10px; margin-bottom:10px; transition:.3s; }
+  .nav-pills .nav-link.active { background:linear-gradient(90deg,#1e3a5f,#2d5a8c); }
+  .nav-pills .nav-link:hover { background:#f0f0f0; }
+  .tab-content { background:#fff; border-radius:15px; padding:30px; box-shadow:0 4px 15px rgba(0,0,0,.05); }
+  .table-list { max-height:420px; overflow-y:auto; }
+
+  /* Action buttons in rows */
+  .btn-edit   { background:#3b82f6; color:#fff; border:none; border-radius:6px; padding:4px 10px; font-size:.78rem; cursor:pointer; }
+  .btn-del    { background:#ef4444; color:#fff; border:none; border-radius:6px; padding:4px 10px; font-size:.78rem; cursor:pointer; margin-left:4px; }
+  .btn-edit:hover { background:#2563eb; }
+  .btn-del:hover  { background:#dc2626; }
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="container-fluid">
+
+  <!-- Header -->
+  <div class="row mb-4">
+    <div class="col-lg-8">
+      <h1 class="page-title"><i class="fas fa-edit"></i> {{ university.name }}</h1>
+      <p class="page-subtitle">{{ university.city }}</p>
+    </div>
+    <div class="col-lg-4 text-lg-end d-flex gap-2 justify-content-lg-end flex-wrap">
+      <a href="/view-schedule/{{ university.id }}" class="btn btn-primary">
+        <i class="fas fa-calendar-week"></i> View Schedule
+      </a>
+      <a href="/schedule" class="btn btn-success">
+        <i class="fas fa-bolt"></i> Generate
+      </a>
+      <button class="btn btn-danger" onclick="confirmDeleteUni()">
+        <i class="fas fa-trash"></i> Delete Uni
+      </button>
+      <a href="/universities" class="btn btn-outline-secondary">
+        <i class="fas fa-arrow-left"></i> Back
+      </a>
+    </div>
+  </div>
+
+  <!-- Stats -->
+  <div class="row g-3 mb-4">
+    <div class="col-md-3">
+      <div class="stat-card" style="background:linear-gradient(135deg,#3b82f6,#2d5a8c);">
+        <i class="fas fa-sitemap fa-2x mb-2"></i>
+        <div class="stat-number">{{ summary.departments }}</div>
+        <div class="stat-label">Departments</div>
+      </div>
+    </div>
+    <div class="col-md-3">
+      <div class="stat-card" style="background:linear-gradient(135deg,#10b981,#059669);">
+        <i class="fas fa-users fa-2x mb-2"></i>
+        <div class="stat-number">{{ summary.teachers }}</div>
+        <div class="stat-label">Teachers</div>
+      </div>
+    </div>
+    <div class="col-md-3">
+      <div class="stat-card" style="background:linear-gradient(135deg,#f59e0b,#d97706);">
+        <i class="fas fa-home fa-2x mb-2"></i>
+        <div class="stat-number">{{ summary.rooms }}</div>
+        <div class="stat-label">Rooms</div>
+      </div>
+    </div>
+    <div class="col-md-3">
+      <div class="stat-card" style="background:linear-gradient(135deg,#8b5cf6,#7c3aed);">
+        <i class="fas fa-book fa-2x mb-2"></i>
+        <div class="stat-number">{{ summary.subjects }}</div>
+        <div class="stat-label">Subjects</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Tabs -->
+  <div class="row">
+    <div class="col-lg-3">
+      <div class="nav flex-column nav-pills" role="tablist">
+        <button class="nav-link active" data-bs-toggle="pill" data-bs-target="#departments"><i class="fas fa-sitemap"></i> Departments</button>
+        <button class="nav-link" data-bs-toggle="pill" data-bs-target="#teachers"><i class="fas fa-chalkboard-user"></i> Teachers</button>
+        <button class="nav-link" data-bs-toggle="pill" data-bs-target="#rooms"><i class="fas fa-door-open"></i> Rooms</button>
+        <button class="nav-link" data-bs-toggle="pill" data-bs-target="#sections"><i class="fas fa-layer-group"></i> Sections</button>
+        <button class="nav-link" data-bs-toggle="pill" data-bs-target="#subjects"><i class="fas fa-book"></i> Subjects</button>
+        <button class="nav-link" data-bs-toggle="pill" data-bs-target="#import"><i class="fas fa-file-csv"></i> Import CSV</button>
+      </div>
+    </div>
+
+    <div class="col-lg-9">
+      <div class="tab-content">
+
+        <!-- ── DEPARTMENTS ── -->
+        <div class="tab-pane fade show active" id="departments">
+          <h4 class="mb-3"><i class="fas fa-sitemap"></i> Manage Departments</h4>
+          <form id="departmentForm" class="mb-4">
+            <div class="row g-3">
+              <div class="col-md-3"><label class="form-label">Code</label>
+                <input type="text" class="form-control" name="dept_code" placeholder="e.g., CS" required></div>
+              <div class="col-md-3"><label class="form-label">Name</label>
+                <input type="text" class="form-control" name="dept_name" placeholder="Computer Science" required></div>
+              <div class="col-md-4"><label class="form-label">Building</label>
+                <input type="text" class="form-control" name="building" placeholder="CS Building" required></div>
+              <div class="col-md-2 d-flex align-items-end">
+                <button type="submit" class="btn btn-success w-100"><i class="fas fa-plus"></i> Add</button>
+              </div>
+            </div>
+          </form>
+          <div class="table-list">
+            <table class="table table-sm">
+              <thead><tr><th>Code</th><th>Name</th><th>Building</th><th>Teachers</th><th>Actions</th></tr></thead>
+              <tbody>
+                {% for dept in university.departments %}
+                <tr id="drow-{{ dept.id }}">
+                  <td><strong>{{ dept.code }}</strong></td>
+                  <td>{{ dept.name }}</td>
+                  <td>{{ dept.building }}</td>
+                  <td><span class="badge bg-info">{{ dept.teachers|length }}</span></td>
+                  <td>
+                    <button class="btn-edit" onclick="openEditDept('{{ dept.id }}','{{ dept.code }}','{{ dept.name }}','{{ dept.building }}')">
+                      <i class="fas fa-pen"></i> Edit
+                    </button>
+                    <button class="btn-del" onclick="deleteDept('{{ dept.id }}','{{ dept.name }}')">
+                      <i class="fas fa-trash"></i>
+                    </button>
+                  </td>
+                </tr>
+                {% endfor %}
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- ── TEACHERS ── -->
+        <div class="tab-pane fade" id="teachers">
+          <h4 class="mb-3"><i class="fas fa-chalkboard-user"></i> Manage Teachers</h4>
+          <form id="teacherForm" class="mb-4">
+            <div class="row g-3">
+              <div class="col-md-2"><label class="form-label">Dept</label>
+                <select class="form-select" name="dept_id" required>
+                  <option value="">Select…</option>
+                  {% for dept in university.departments %}
+                  <option value="{{ dept.id }}">{{ dept.code }}</option>
+                  {% endfor %}
+                </select></div>
+              <div class="col-md-3"><label class="form-label">Name</label>
+                <input type="text" class="form-control" name="teacher_name" placeholder="Dr. Ahmed" required></div>
+              <div class="col-md-3"><label class="form-label">Specialization</label>
+                <input type="text" class="form-control" name="specialization" placeholder="Data Structures" required></div>
+              <div class="col-md-2"><label class="form-label">Max Hrs</label>
+                <input type="number" class="form-control" name="max_hours" value="24" required></div>
+              <div class="col-md-2 d-flex align-items-end">
+                <button type="submit" class="btn btn-success w-100"><i class="fas fa-plus"></i> Add</button>
+              </div>
+            </div>
+          </form>
+          <div class="table-list">
+            <table class="table table-sm">
+              <thead><tr><th>ID</th><th>Name</th><th>Specialization</th><th>Max Hrs</th><th>Dept</th><th>Actions</th></tr></thead>
+              <tbody>
+                {% for dept in university.departments %}
+                  {% for t in dept.teachers %}
+                  <tr id="trow-{{ dept.id }}-{{ t.id }}">
+                    <td><small>{{ t.id }}</small></td>
+                    <td>{{ t.name }}</td>
+                    <td>{{ t.specialization }}</td>
+                    <td>{{ t.max_hours }}h</td>
+                    <td><span class="badge bg-secondary">{{ dept.code }}</span></td>
+                    <td>
+                      <button class="btn-edit" onclick="openEditTeacher('{{ dept.id }}','{{ t.id }}','{{ t.name }}','{{ t.specialization }}',{{ t.max_hours }})">
+                        <i class="fas fa-pen"></i> Edit
+                      </button>
+                      <button class="btn-del" onclick="deleteTeacher('{{ dept.id }}','{{ t.id }}','{{ t.name }}')">
+                        <i class="fas fa-trash"></i>
+                      </button>
+                    </td>
+                  </tr>
+                  {% endfor %}
+                {% endfor %}
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- ── ROOMS ── -->
+        <div class="tab-pane fade" id="rooms">
+          <h4 class="mb-3"><i class="fas fa-door-open"></i> Manage Rooms</h4>
+          <form id="roomForm" class="mb-4">
+            <div class="row g-3">
+              <div class="col-md-2"><label class="form-label">Dept</label>
+                <select class="form-select" name="dept_id" required>
+                  <option value="">Select…</option>
+                  {% for dept in university.departments %}
+                  <option value="{{ dept.id }}">{{ dept.code }}</option>
+                  {% endfor %}
+                </select></div>
+              <div class="col-md-2"><label class="form-label">Code</label>
+                <input type="text" class="form-control" name="room_code" placeholder="CS101" required></div>
+              <div class="col-md-2"><label class="form-label">Name</label>
+                <input type="text" class="form-control" name="room_name" placeholder="CS Lab 1" required></div>
+              <div class="col-md-1"><label class="form-label">Cap</label>
+                <input type="number" class="form-control" name="capacity" value="30" required></div>
+              <div class="col-md-2"><label class="form-label">Type</label>
+                <select class="form-select" name="room_type" required>
+                  <option value="Lecture">Lecture</option>
+                  <option value="Lab">Lab</option>
+                </select></div>
+              <div class="col-md-2 d-flex align-items-end">
+                <button type="submit" class="btn btn-success w-100"><i class="fas fa-plus"></i> Add</button>
+              </div>
+            </div>
+          </form>
+          <div class="table-list">
+            <table class="table table-sm">
+              <thead><tr><th>Code</th><th>Name</th><th>Type</th><th>Capacity</th><th>Dept</th><th>Actions</th></tr></thead>
+              <tbody>
+                {% for dept in university.departments %}
+                  {% for r in dept.rooms %}
+                  <tr id="rrow-{{ dept.id }}-{{ r.id }}">
+                    <td><strong>{{ r.id }}</strong></td>
+                    <td>{{ r.name }}</td>
+                    <td><span class="badge {% if r.type=='Lab' %}bg-danger{% else %}bg-primary{% endif %}">{{ r.type }}</span></td>
+                    <td>{{ r.capacity }}</td>
+                    <td><span class="badge bg-secondary">{{ dept.code }}</span></td>
+                    <td>
+                      <button class="btn-edit" onclick="openEditRoom('{{ dept.id }}','{{ r.id }}','{{ r.name }}',{{ r.capacity }},'{{ r.type }}')">
+                        <i class="fas fa-pen"></i> Edit
+                      </button>
+                      <button class="btn-del" onclick="deleteRoom('{{ dept.id }}','{{ r.id }}','{{ r.name }}')">
+                        <i class="fas fa-trash"></i>
+                      </button>
+                    </td>
+                  </tr>
+                  {% endfor %}
+                {% endfor %}
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- ── SECTIONS ── -->
+        <div class="tab-pane fade" id="sections">
+          <h4 class="mb-3"><i class="fas fa-layer-group"></i> Manage Sections</h4>
+          <form id="sectionForm" class="mb-4">
+            <div class="row g-3">
+              <div class="col-md-3"><label class="form-label">Dept</label>
+                <select class="form-select" name="dept_id" required>
+                  <option value="">Select…</option>
+                  {% for dept in university.departments %}
+                  <option value="{{ dept.id }}">{{ dept.code }}</option>
+                  {% endfor %}
+                </select></div>
+              <div class="col-md-3"><label class="form-label">Section Code</label>
+                <input type="text" class="form-control" name="section_code" placeholder="CS-1A" required></div>
+              <div class="col-md-3"><label class="form-label">Students</label>
+                <input type="number" class="form-control" name="student_count" value="30" required></div>
+              <div class="col-md-3 d-flex align-items-end">
+                <button type="submit" class="btn btn-success w-100"><i class="fas fa-plus"></i> Add</button>
+              </div>
+            </div>
+          </form>
+          <div class="table-list">
+            <table class="table table-sm">
+              <thead><tr><th>Code</th><th>Students</th><th>Dept</th><th>Timetable</th><th>Actions</th></tr></thead>
+              <tbody>
+                {% for dept in university.departments %}
+                  {% for s in dept.sections %}
+                  <tr id="srow-{{ dept.id }}-{{ s.code }}">
+                    <td><strong>{{ s.code }}</strong></td>
+                    <td>{{ s.student_count }}</td>
+                    <td><span class="badge bg-secondary">{{ dept.code }}</span></td>
+                    <td>
+                      <a href="/timetable/{{ university.id }}/{{ s.code }}"
+                         class="btn btn-xs btn-outline-primary" style="font-size:.75rem;padding:3px 8px;">
+                        <i class="fas fa-calendar"></i> View
+                      </a>
+                    </td>
+                    <td>
+                      <button class="btn-edit" onclick="openEditSection('{{ dept.id }}','{{ s.code }}',{{ s.student_count }})">
+                        <i class="fas fa-pen"></i> Edit
+                      </button>
+                      <button class="btn-del" onclick="deleteSection('{{ dept.id }}','{{ s.code }}')">
+                        <i class="fas fa-trash"></i>
+                      </button>
+                    </td>
+                  </tr>
+                  {% endfor %}
+                {% endfor %}
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- ── SUBJECTS ── -->
+        <div class="tab-pane fade" id="subjects">
+          <h4 class="mb-3"><i class="fas fa-book"></i> Manage Subjects</h4>
+          <form id="subjectForm" class="mb-4">
+            <div class="row g-3">
+              <div class="col-md-2"><label class="form-label">Dept</label>
+                <select class="form-select" id="subjectDeptSelect" name="dept_id" required>
+                  <option value="">Select…</option>
+                  {% for dept in university.departments %}
+                  <option value="{{ dept.id }}">{{ dept.code }}</option>
+                  {% endfor %}
+                </select></div>
+              <div class="col-md-2"><label class="form-label">Code</label>
+                <input type="text" class="form-control" name="subject_code" placeholder="CS101" required></div>
+              <div class="col-md-2"><label class="form-label">Name</label>
+                <input type="text" class="form-control" name="subject_name" placeholder="Data Structures" required></div>
+              <div class="col-md-1"><label class="form-label">Type</label>
+                <select class="form-select" name="subject_type">
+                  <option value="Lecture">Lecture</option><option value="Lab">Lab</option>
+                </select></div>
+              <div class="col-md-1"><label class="form-label">Credits</label>
+                <input type="number" class="form-control" name="credits" value="3" required></div>
+              <div class="col-md-2"><label class="form-label">Teacher</label>
+                <select class="form-select" id="teacherSelect" name="teacher_id" required>
+                  <option value="">Select…</option>
+                </select></div>
+              <div class="col-md-2 d-flex align-items-end">
+                <button type="submit" class="btn btn-success w-100"><i class="fas fa-plus"></i> Add</button>
+              </div>
+            </div>
+          </form>
+          <div class="table-list">
+            <table class="table table-sm">
+              <thead><tr><th>Code</th><th>Name</th><th>Type</th><th>Credits</th><th>Teacher</th><th>Dept</th><th>Actions</th></tr></thead>
+              <tbody>
+                {% for dept in university.departments %}
+                  {% for sub in dept.subjects %}
+                  <tr id="subrow-{{ dept.id }}-{{ sub.code }}">
+                    <td><strong>{{ sub.code }}</strong></td>
+                    <td>{{ sub.name }}</td>
+                    <td><span class="badge {% if sub.type=='Lab' %}bg-danger{% else %}bg-primary{% endif %}">{{ sub.type }}</span></td>
+                    <td>{{ sub.credits }}</td>
+                    <td>
+                      {% for t in dept.teachers %}{% if t.id == sub.teacher_id %}{{ t.name }}{% endif %}{% endfor %}
+                    </td>
+                    <td><span class="badge bg-secondary">{{ dept.code }}</span></td>
+                    <td>
+                      <button class="btn-edit" onclick="openEditSubject('{{ dept.id }}','{{ sub.code }}','{{ sub.name }}','{{ sub.type }}',{{ sub.credits }},'{{ sub.teacher_id }}')">
+                        <i class="fas fa-pen"></i> Edit
+                      </button>
+                      <button class="btn-del" onclick="deleteSubject('{{ dept.id }}','{{ sub.code }}','{{ sub.name }}')">
+                        <i class="fas fa-trash"></i>
+                      </button>
+                    </td>
+                  </tr>
+                  {% endfor %}
+                {% endfor %}
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- ── IMPORT CSV ── -->
+        <div class="tab-pane fade" id="import">
+          <h4 class="mb-1"><i class="fas fa-file-csv"></i> Import Data from CSV</h4>
+          <p class="text-muted mb-4" style="font-size:.9rem;">
+            Import order: <strong>Departments → Teachers → Rooms → Sections → Subjects</strong>
+          </p>
+          <div id="importResult" style="display:none;" class="alert mb-4"></div>
+          {% set entities = [
+            ('departments','Departments','sitemap','primary','dept_code, dept_name, building'),
+            ('teachers','Teachers','chalkboard-user','success','dept_code, name, specialization, max_hours'),
+            ('sections','Sections','layer-group','info','dept_code, section_code, student_count'),
+            ('rooms','Rooms','door-open','warning','dept_code, room_code, room_name, capacity, type'),
+            ('subjects','Subjects','book','danger','dept_code, subject_code, subject_name, type, credits, teacher_name'),
+          ] %}
+          <div class="row g-3">
+          {% for etype,elabel,icon,color,cols in entities %}
+          <div class="col-md-12">
+            <div class="card border-{{ color }} mb-1" style="border-left:4px solid;">
+              <div class="card-body py-3">
+                <div class="row align-items-center g-2">
+                  <div class="col-md-3">
+                    <strong><i class="fas fa-{{ icon }} text-{{ color }}"></i> {{ elabel }}</strong><br>
+                    <small class="text-muted">{{ cols }}</small>
+                  </div>
+                  <div class="col-md-5">
+                    <input type="file" class="form-control form-control-sm" id="file_{{ etype }}" accept=".csv">
+                  </div>
+                  <div class="col-md-2">
+                    <button class="btn btn-{{ color }} btn-sm w-100" onclick="doImport('{{ etype }}')">
+                      <i class="fas fa-upload"></i> Import
+                    </button>
+                  </div>
+                  <div class="col-md-2">
+                    <a href="/api/csv-template/{{ etype }}" class="btn btn-outline-secondary btn-sm w-100">
+                      <i class="fas fa-download"></i> Template
+                    </a>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          {% endfor %}
+          </div>
+        </div>
+
+      </div><!-- tab-content -->
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════
+     EDIT MODALS
+════════════════════════════════════════════ -->
+
+<!-- Edit Department -->
+<div class="modal fade" id="editDeptModal" tabindex="-1">
+  <div class="modal-dialog"><div class="modal-content">
+    <div class="modal-header"><h5 class="modal-title"><i class="fas fa-sitemap"></i> Edit Department</h5>
+      <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button></div>
+    <div class="modal-body">
+      <input type="hidden" id="ed_dept_id">
+      <div class="mb-3"><label class="form-label">Department Code</label>
+        <input type="text" class="form-control" id="ed_code" required></div>
+      <div class="mb-3"><label class="form-label">Department Name</label>
+        <input type="text" class="form-control" id="ed_name" required></div>
+      <div class="mb-3"><label class="form-label">Building</label>
+        <input type="text" class="form-control" id="ed_building" required></div>
+    </div>
+    <div class="modal-footer">
+      <button class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+      <button class="btn btn-primary" onclick="saveDept()"><i class="fas fa-save"></i> Save</button>
+    </div>
+  </div></div>
+</div>
+
+<!-- Edit Teacher -->
+<div class="modal fade" id="editTeacherModal" tabindex="-1">
+  <div class="modal-dialog"><div class="modal-content">
+    <div class="modal-header"><h5 class="modal-title"><i class="fas fa-chalkboard-user"></i> Edit Teacher</h5>
+      <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button></div>
+    <div class="modal-body">
+      <input type="hidden" id="et_dept_id">
+      <input type="hidden" id="et_teacher_id">
+      <div class="mb-3"><label class="form-label">Name</label>
+        <input type="text" class="form-control" id="et_name" required></div>
+      <div class="mb-3"><label class="form-label">Specialization</label>
+        <input type="text" class="form-control" id="et_spec" required></div>
+      <div class="mb-3"><label class="form-label">Max Hours</label>
+        <input type="number" class="form-control" id="et_hours" required></div>
+    </div>
+    <div class="modal-footer">
+      <button class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+      <button class="btn btn-primary" onclick="saveTeacher()"><i class="fas fa-save"></i> Save</button>
+    </div>
+  </div></div>
+</div>
+
+<!-- Edit Room -->
+<div class="modal fade" id="editRoomModal" tabindex="-1">
+  <div class="modal-dialog"><div class="modal-content">
+    <div class="modal-header"><h5 class="modal-title"><i class="fas fa-door-open"></i> Edit Room</h5>
+      <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button></div>
+    <div class="modal-body">
+      <input type="hidden" id="er_dept_id">
+      <input type="hidden" id="er_room_id">
+      <div class="mb-3"><label class="form-label">Room Code</label>
+        <input type="text" class="form-control" id="er_code" disabled></div>
+      <div class="mb-3"><label class="form-label">Room Name</label>
+        <input type="text" class="form-control" id="er_name" required></div>
+      <div class="mb-3"><label class="form-label">Capacity</label>
+        <input type="number" class="form-control" id="er_cap" required></div>
+      <div class="mb-3"><label class="form-label">Type</label>
+        <select class="form-select" id="er_type">
+          <option value="Lecture">Lecture</option>
+          <option value="Lab">Lab</option>
+        </select></div>
+    </div>
+    <div class="modal-footer">
+      <button class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+      <button class="btn btn-primary" onclick="saveRoom()"><i class="fas fa-save"></i> Save</button>
+    </div>
+  </div></div>
+</div>
+
+<!-- Edit Section -->
+<div class="modal fade" id="editSectionModal" tabindex="-1">
+  <div class="modal-dialog"><div class="modal-content">
+    <div class="modal-header"><h5 class="modal-title"><i class="fas fa-layer-group"></i> Edit Section</h5>
+      <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button></div>
+    <div class="modal-body">
+      <input type="hidden" id="es_dept_id">
+      <input type="hidden" id="es_old_code">
+      <div class="mb-3"><label class="form-label">Section Code</label>
+        <input type="text" class="form-control" id="es_code" required></div>
+      <div class="mb-3"><label class="form-label">Student Count</label>
+        <input type="number" class="form-control" id="es_count" required></div>
+    </div>
+    <div class="modal-footer">
+      <button class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+      <button class="btn btn-primary" onclick="saveSection()"><i class="fas fa-save"></i> Save</button>
+    </div>
+  </div></div>
+</div>
+
+<!-- Edit Subject -->
+<div class="modal fade" id="editSubjectModal" tabindex="-1">
+  <div class="modal-dialog"><div class="modal-content">
+    <div class="modal-header"><h5 class="modal-title"><i class="fas fa-book"></i> Edit Subject</h5>
+      <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button></div>
+    <div class="modal-body">
+      <input type="hidden" id="esub_dept_id">
+      <input type="hidden" id="esub_code">
+      <div class="mb-3"><label class="form-label">Subject Code</label>
+        <input type="text" class="form-control" id="esub_code_disp" disabled></div>
+      <div class="mb-3"><label class="form-label">Subject Name</label>
+        <input type="text" class="form-control" id="esub_name" required></div>
+      <div class="mb-3"><label class="form-label">Type</label>
+        <select class="form-select" id="esub_type">
+          <option value="Lecture">Lecture</option>
+          <option value="Lab">Lab</option>
+        </select></div>
+      <div class="mb-3"><label class="form-label">Credits</label>
+        <input type="number" class="form-control" id="esub_credits" required></div>
+      <div class="mb-3"><label class="form-label">Teacher</label>
+        <select class="form-select" id="esub_teacher"></select></div>
+    </div>
+    <div class="modal-footer">
+      <button class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+      <button class="btn btn-primary" onclick="saveSubject()"><i class="fas fa-save"></i> Save</button>
+    </div>
+  </div></div>
+</div>
+
+{% endblock %}
+
+{% block extra_js %}
+<script>
+const uni_id = '{{ university.id }}';
+
+// All teachers per dept (for modals)
+const deptTeachers = {
+  {% for dept in university.departments %}
+  '{{ dept.id }}': [
+    {% for t in dept.teachers %}
+    { id: '{{ t.id }}', name: '{{ t.name }}' },
+    {% endfor %}
+  ],
+  {% endfor %}
+};
+
+/* ── helpers ── */
+function reload() { setTimeout(() => location.reload(), 900); }
+
+async function post(url, data) {
+  const r = await apiCall(url, 'POST', data);
+  return r;
+}
+
+/* ══════════ ADD FORMS ══════════ */
+document.getElementById('departmentForm').addEventListener('submit', async e => {
+  e.preventDefault();
+  const r = await post('/api/add-department', {
+    uni_id, dept_code: e.target.dept_code.value,
+    dept_name: e.target.dept_name.value, building: e.target.building.value
+  });
+  showToast(r.message, 'success'); reload();
+});
+
+document.getElementById('teacherForm').addEventListener('submit', async e => {
+  e.preventDefault();
+  const r = await post('/api/add-teacher', {
+    uni_id, dept_id: e.target.dept_id.value,
+    teacher_name: e.target.teacher_name.value,
+    specialization: e.target.specialization.value,
+    max_hours: e.target.max_hours.value
+  });
+  showToast(r.message, 'success'); reload();
+});
+
+document.getElementById('roomForm').addEventListener('submit', async e => {
+  e.preventDefault();
+  const r = await post('/api/add-room', {
+    uni_id, dept_id: e.target.dept_id.value,
+    room_code: e.target.room_code.value, room_name: e.target.room_name.value,
+    capacity: e.target.capacity.value, room_type: e.target.room_type.value
+  });
+  showToast(r.message, 'success'); reload();
+});
+
+document.getElementById('sectionForm').addEventListener('submit', async e => {
+  e.preventDefault();
+  const r = await post('/api/add-section', {
+    uni_id, dept_id: e.target.dept_id.value,
+    section_code: e.target.section_code.value, student_count: e.target.student_count.value
+  });
+  showToast(r.message, 'success'); reload();
+});
+
+document.getElementById('subjectDeptSelect').addEventListener('change', async e => {
+  const sel = document.getElementById('teacherSelect');
+  sel.innerHTML = '<option value="">Select…</option>';
+  if (e.target.value) {
+    const teachers = await apiCall(`/api/teachers/${uni_id}/${e.target.value}`);
+    teachers.forEach(t => {
+      const o = document.createElement('option');
+      o.value = t.id; o.textContent = t.name; sel.appendChild(o);
+    });
+  }
+});
+
+document.getElementById('subjectForm').addEventListener('submit', async e => {
+  e.preventDefault();
+  const r = await post('/api/add-subject', {
+    uni_id, dept_id: e.target.dept_id.value,
+    subject_code: e.target.subject_code.value, subject_name: e.target.subject_name.value,
+    subject_type: e.target.subject_type.value, credits: e.target.credits.value,
+    teacher_id: e.target.teacher_id.value
+  });
+  showToast(r.message, 'success'); reload();
+});
+
+/* ══════════ EDIT — open modals ══════════ */
+function openEditDept(id, code, name, building) {
+  document.getElementById('ed_dept_id').value  = id;
+  document.getElementById('ed_code').value     = code;
+  document.getElementById('ed_name').value     = name;
+  document.getElementById('ed_building').value = building;
+  new bootstrap.Modal(document.getElementById('editDeptModal')).show();
+}
+async function saveDept() {
+  const r = await post('/api/update-department', {
+    uni_id, dept_id: document.getElementById('ed_dept_id').value,
+    dept_code: document.getElementById('ed_code').value,
+    dept_name: document.getElementById('ed_name').value,
+    building: document.getElementById('ed_building').value
+  });
+  showToast(r.message, r.success ? 'success' : 'danger');
+  if (r.success) { bootstrap.Modal.getInstance(document.getElementById('editDeptModal')).hide(); reload(); }
+}
+async function deleteDept(id, name) {
+  if (!confirm(`Delete department "${name}" and ALL its teachers, rooms, sections and subjects?`)) return;
+  const r = await post('/api/delete-department', { uni_id, dept_id: id });
+  showToast(r.message, r.success ? 'success' : 'danger');
+  if (r.success) reload();
+}
+
+function openEditTeacher(deptId, tId, name, spec, hours) {
+  document.getElementById('et_dept_id').value    = deptId;
+  document.getElementById('et_teacher_id').value = tId;
+  document.getElementById('et_name').value  = name;
+  document.getElementById('et_spec').value  = spec;
+  document.getElementById('et_hours').value = hours;
+  new bootstrap.Modal(document.getElementById('editTeacherModal')).show();
+}
+async function saveTeacher() {
+  const r = await post('/api/update-teacher', {
+    uni_id, dept_id: document.getElementById('et_dept_id').value,
+    teacher_id: document.getElementById('et_teacher_id').value,
+    teacher_name: document.getElementById('et_name').value,
+    specialization: document.getElementById('et_spec').value,
+    max_hours: document.getElementById('et_hours').value
+  });
+  showToast(r.message, r.success ? 'success' : 'danger');
+  if (r.success) { bootstrap.Modal.getInstance(document.getElementById('editTeacherModal')).hide(); reload(); }
+}
+async function deleteTeacher(deptId, tId, name) {
+  if (!confirm(`Delete teacher "${name}"?`)) return;
+  const r = await post('/api/delete-teacher', { uni_id, dept_id: deptId, teacher_id: tId });
+  showToast(r.message, r.success ? 'success' : 'danger');
+  if (r.success) reload();
+}
+
+function openEditRoom(deptId, roomId, name, cap, type) {
+  document.getElementById('er_dept_id').value = deptId;
+  document.getElementById('er_room_id').value = roomId;
+  document.getElementById('er_code').value    = roomId;
+  document.getElementById('er_name').value    = name;
+  document.getElementById('er_cap').value     = cap;
+  document.getElementById('er_type').value    = type;
+  new bootstrap.Modal(document.getElementById('editRoomModal')).show();
+}
+async function saveRoom() {
+  const r = await post('/api/update-room', {
+    uni_id, dept_id: document.getElementById('er_dept_id').value,
+    room_id: document.getElementById('er_room_id').value,
+    room_name: document.getElementById('er_name').value,
+    capacity: document.getElementById('er_cap').value,
+    room_type: document.getElementById('er_type').value
+  });
+  showToast(r.message, r.success ? 'success' : 'danger');
+  if (r.success) { bootstrap.Modal.getInstance(document.getElementById('editRoomModal')).hide(); reload(); }
+}
+async function deleteRoom(deptId, roomId, name) {
+  if (!confirm(`Delete room "${name}"?`)) return;
+  const r = await post('/api/delete-room', { uni_id, dept_id: deptId, room_id: roomId });
+  showToast(r.message, r.success ? 'success' : 'danger');
+  if (r.success) reload();
+}
+
+function openEditSection(deptId, code, count) {
+  document.getElementById('es_dept_id').value  = deptId;
+  document.getElementById('es_old_code').value = code;
+  document.getElementById('es_code').value     = code;
+  document.getElementById('es_count').value    = count;
+  new bootstrap.Modal(document.getElementById('editSectionModal')).show();
+}
+async function saveSection() {
+  const r = await post('/api/update-section', {
+    uni_id, dept_id: document.getElementById('es_dept_id').value,
+    old_code: document.getElementById('es_old_code').value,
+    section_code: document.getElementById('es_code').value,
+    student_count: document.getElementById('es_count').value
+  });
+  showToast(r.message, r.success ? 'success' : 'danger');
+  if (r.success) { bootstrap.Modal.getInstance(document.getElementById('editSectionModal')).hide(); reload(); }
+}
+async function deleteSection(deptId, code) {
+  if (!confirm(`Delete section "${code}"?`)) return;
+  const r = await post('/api/delete-section', { uni_id, dept_id: deptId, section_code: code });
+  showToast(r.message, r.success ? 'success' : 'danger');
+  if (r.success) reload();
+}
+
+function openEditSubject(deptId, code, name, type, credits, teacherId) {
+  document.getElementById('esub_dept_id').value   = deptId;
+  document.getElementById('esub_code').value      = code;
+  document.getElementById('esub_code_disp').value = code;
+  document.getElementById('esub_name').value      = name;
+  document.getElementById('esub_type').value      = type;
+  document.getElementById('esub_credits').value   = credits;
+
+  // Populate teacher dropdown
+  const sel = document.getElementById('esub_teacher');
+  sel.innerHTML = '';
+  (deptTeachers[deptId] || []).forEach(t => {
+    const o = document.createElement('option');
+    o.value = t.id; o.textContent = t.name;
+    if (t.id === teacherId) o.selected = true;
+    sel.appendChild(o);
+  });
+
+  new bootstrap.Modal(document.getElementById('editSubjectModal')).show();
+}
+async function saveSubject() {
+  const r = await post('/api/update-subject', {
+    uni_id, dept_id: document.getElementById('esub_dept_id').value,
+    subject_code: document.getElementById('esub_code').value,
+    subject_name: document.getElementById('esub_name').value,
+    subject_type: document.getElementById('esub_type').value,
+    credits: document.getElementById('esub_credits').value,
+    teacher_id: document.getElementById('esub_teacher').value
+  });
+  showToast(r.message, r.success ? 'success' : 'danger');
+  if (r.success) { bootstrap.Modal.getInstance(document.getElementById('editSubjectModal')).hide(); reload(); }
+}
+async function deleteSubject(deptId, code, name) {
+  if (!confirm(`Delete subject "${name}" (${code})?`)) return;
+  const r = await post('/api/delete-subject', { uni_id, dept_id: deptId, subject_code: code });
+  showToast(r.message, r.success ? 'success' : 'danger');
+  if (r.success) reload();
+}
+
+/* ── Delete University ── */
+async function confirmDeleteUni() {
+  if (!confirm('Delete this entire university and ALL its data? This cannot be undone!')) return;
+  const r = await post('/api/delete-university', { uni_id });
+  if (r.success) { showToast('University deleted!', 'success'); setTimeout(() => window.location.href='/universities', 900); }
+  else showToast(r.message, 'danger');
+}
+
+/* ── CSV Import ── */
+async function doImport(entityType) {
+  const fileInput = document.getElementById('file_' + entityType);
+  const file = fileInput.files[0];
+  if (!file) { showToast('Select a CSV file first.', 'warning'); return; }
+  showLoading();
+  const fd = new FormData();
+  fd.append('entity_type', entityType);
+  fd.append('file', file);
+  try {
+    const resp   = await fetch(`/api/import-csv/${uni_id}`, { method:'POST', body:fd });
+    const result = await resp.json();
+    const div    = document.getElementById('importResult');
+    div.style.display = 'block';
+    if (result.error) {
+      div.className = 'alert alert-danger mb-4';
+      div.innerHTML = `<i class="fas fa-times-circle"></i> ${result.error}`;
+    } else {
+      div.className = `alert ${result.error_count > 0 ? 'alert-warning' : 'alert-success'} mb-4`;
+      let html = `<i class="fas fa-check-circle"></i> <strong>${result.message}</strong>`;
+      if (result.errors?.length) {
+        html += '<ul class="mb-0 mt-2" style="font-size:.85rem;">' +
+          result.errors.map(e => `<li>${e}</li>`).join('') + '</ul>';
+      }
+      div.innerHTML = html;
+      if (result.success_count > 0) { showToast(result.message, 'success'); reload(); }
+    }
+  } catch(e) { showToast('Network error.', 'danger'); }
+  finally { hideLoading(); fileInput.value=''; }
+}
+</script>
+{% endblock %}

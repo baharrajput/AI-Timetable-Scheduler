@@ -1,0 +1,103 @@
+{% extends "base.html" %}
+
+{% block title %}Universities - AI Timetable Scheduler{% endblock %}
+
+{% block content %}
+<div class="container-fluid">
+    <!-- Header -->
+    <div class="row mb-5">
+        <div class="col-lg-8">
+            <h1 class="page-title">
+                <i class="fas fa-university"></i> All Universities
+            </h1>
+            <p class="page-subtitle">Manage your institutions and departments</p>
+        </div>
+        <div class="col-lg-4 text-lg-end">
+            <a href="/create-university" class="btn btn-success btn-lg">
+                <i class="fas fa-plus"></i> New University
+            </a>
+        </div>
+    </div>
+
+    <!-- Universities Grid -->
+    <div class="row g-4">
+        {% if universities %}
+            {% for uni in universities %}
+            <div class="col-lg-6 col-xl-4">
+                <div class="card h-100">
+                    <div class="card-header">
+                        <div class="d-flex justify-content-between align-items-center">
+                            <h5 class="mb-0">{{ uni.name }}</h5>
+                            <span class="badge bg-light text-dark">{{ uni.established }}</span>
+                        </div>
+                    </div>
+                    <div class="card-body">
+                        <p class="card-text mb-3">
+                            <i class="fas fa-map-marker-alt text-warning"></i>
+                            <strong>{{ uni.city }}</strong>
+                        </p>
+                        
+                        <div class="row g-2 mb-3">
+                            <div class="col-6">
+                                <div class="p-3 bg-light rounded text-center">
+                                    <div style="font-size: 1.5rem; font-weight: bold; color: #1e3a5f;">
+                                        {{ uni.summary.departments }}
+                                    </div>
+                                    <small class="text-muted">Departments</small>
+                                </div>
+                            </div>
+                            <div class="col-6">
+                                <div class="p-3 bg-light rounded text-center">
+                                    <div style="font-size: 1.5rem; font-weight: bold; color: #1e3a5f;">
+                                        {{ uni.summary.sections }}
+                                    </div>
+                                    <small class="text-muted">Sections</small>
+                                </div>
+                            </div>
+                            <div class="col-6">
+                                <div class="p-3 bg-light rounded text-center">
+                                    <div style="font-size: 1.5rem; font-weight: bold; color: #1e3a5f;">
+                                        {{ uni.summary.teachers }}
+                                    </div>
+                                    <small class="text-muted">Teachers</small>
+                                </div>
+                            </div>
+                            <div class="col-6">
+                                <div class="p-3 bg-light rounded text-center">
+                                    <div style="font-size: 1.5rem; font-weight: bold; color: #1e3a5f;">
+                                        {{ uni.summary.rooms }}
+                                    </div>
+                                    <small class="text-muted">Rooms</small>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="d-grid gap-2">
+                            <a href="/university/{{ uni.id }}" class="btn btn-primary btn-sm">
+                                <i class="fas fa-edit"></i> Manage
+                            </a>
+                            <a href="/timetable/{{ uni.id }}/overview" class="btn btn-outline-primary btn-sm">
+                                <i class="fas fa-calendar"></i> View Timetable
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            {% endfor %}
+        {% else %}
+        <div class="col-12">
+            <div class="card text-center py-5">
+                <div class="card-body">
+                    <i class="fas fa-inbox fa-5x text-muted mb-3" style="opacity: 0.3;"></i>
+                    <h5 class="card-title">No Universities Found</h5>
+                    <p class="card-text text-muted">Create your first university to get started</p>
+                    <a href="/create-university" class="btn btn-primary btn-lg">
+                        <i class="fas fa-plus"></i> Create University
+                    </a>
+                </div>
+            </div>
+        </div>
+        {% endif %}
+    </div>
+</div>
+{% endblock %}

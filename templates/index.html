@@ -1,0 +1,184 @@
+{% extends "base.html" %}
+
+{% block title %}Dashboard - AI Timetable Scheduler{% endblock %}
+
+{% block content %}
+<div class="container-fluid">
+    <!-- Header -->
+    <div class="row mb-5">
+        <div class="col-lg-8">
+            <h1 class="page-title">
+                <i class="fas fa-tachometer-alt"></i> Dashboard
+            </h1>
+            <p class="page-subtitle">Welcome to the AI Timetable Scheduler System</p>
+        </div>
+        <div class="col-lg-4 text-lg-end">
+            <a href="/create-university" class="btn btn-success btn-lg">
+                <i class="fas fa-plus"></i> New University
+            </a>
+        </div>
+    </div>
+
+    <!-- Statistics Cards -->
+    <div class="row mb-5 g-4">
+        <div class="col-lg-3 col-md-6">
+            <div class="stat-card">
+                <i class="fas fa-university fa-3x mb-3"></i>
+                <div class="stat-number">{{ total_universities }}</div>
+                <div class="stat-label">Total Universities</div>
+            </div>
+        </div>
+        <div class="col-lg-3 col-md-6">
+            <div class="stat-card" style="background: linear-gradient(135deg, #06b6d4, #0891b2);">
+                <i class="fas fa-sitemap fa-3x mb-3"></i>
+                <div class="stat-number">{{ total_depts }}</div>
+                <div class="stat-label">Total Departments</div>
+            </div>
+        </div>
+        <div class="col-lg-3 col-md-6">
+            <div class="stat-card" style="background: linear-gradient(135deg, #8b5cf6, #7c3aed);">
+                <i class="fas fa-chalkboard-user fa-3x mb-3"></i>
+                <div class="stat-number">{{ total_teachers }}</div>
+                <div class="stat-label">Total Teachers</div>
+            </div>
+        </div>
+        <div class="col-lg-3 col-md-6">
+            <div class="stat-card" style="background: linear-gradient(135deg, #f97316, #ea580c);">
+                <i class="fas fa-calendar-check fa-3x mb-3"></i>
+                <div class="stat-number">∞</div>
+                <div class="stat-label">Possible Schedules</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Quick Actions -->
+    <div class="row mb-5 g-4">
+        <div class="col-lg-6">
+            <div class="card">
+                <div class="card-header">
+                    <i class="fas fa-bolt"></i> Quick Actions
+                </div>
+                <div class="card-body">
+                    <div class="d-grid gap-3">
+                        <a href="/universities" class="btn btn-outline-primary btn-lg">
+                            <i class="fas fa-list"></i> View All Universities
+                        </a>
+                        <a href="/create-university" class="btn btn-outline-primary btn-lg">
+                            <i class="fas fa-plus-circle"></i> Create New University
+                        </a>
+                        <a href="/schedule" class="btn btn-outline-primary btn-lg">
+                            <i class="fas fa-magic"></i> Generate Timetable
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-lg-6">
+            <div class="card">
+                <div class="card-header">
+                    <i class="fas fa-info-circle"></i> About
+                </div>
+                <div class="card-body">
+                    <p><strong>AI Timetable Scheduler</strong> is a constraint satisfaction problem (CSP) based solution for automatic university timetable generation.</p>
+                    
+                    <h6 class="mt-3">Features:</h6>
+                    <ul class="small">
+                        <li>✅ Multi-University Support</li>
+                        <li>✅ Department Isolation</li>
+                        <li>✅ Predicate Logic Constraints</li>
+                        <li>✅ CSP Backtracking Algorithm</li>
+                        <li>✅ Professional Web Interface</li>
+                        <li>✅ Persistent Data Storage</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Recent Universities -->
+    {% if universities %}
+    <div class="row">
+        <div class="col-lg-12">
+            <div class="card">
+                <div class="card-header">
+                    <i class="fas fa-list-ul"></i> Recent Universities
+                </div>
+                <div class="card-body">
+                    <div class="table-responsive">
+                        <table class="table table-hover">
+                            <thead>
+                                <tr>
+                                    <th>University Name</th>
+                                    <th>City</th>
+                                    <th>Departments</th>
+                                    <th>Sections</th>
+                                    <th>Teachers</th>
+                                    <th>Rooms</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                {% for uni in universities[:5] %}
+                                <tr>
+                                    <td>
+                                        <strong>{{ uni.name }}</strong>
+                                    </td>
+                                    <td>{{ uni.city }}</td>
+                                    <td>
+                                        <span class="badge bg-primary">
+                                            {{ uni.departments|length }}
+                                        </span>
+                                    </td>
+                                    <td>
+                                        <span class="badge bg-info">
+                                            {{ uni._sections }}
+                                        </span>
+                                    </td>
+                                    <td>
+                                        <span class="badge bg-warning">
+                                            {{ uni._teachers }}
+                                        </span>
+                                    </td>
+                                    <td>
+                                        <span class="badge bg-success">
+                                            {{ uni._rooms }}
+                                        </span>
+                                    </td>
+                                    <td>
+                                        <a href="/university/{{ uni.id }}" class="btn btn-sm btn-primary">
+                                            <i class="fas fa-eye"></i> View
+                                        </a>
+                                    </td>
+                                </tr>
+                                {% endfor %}
+                            </tbody>
+                        </table>
+                    </div>
+                    <div class="mt-3">
+                        <a href="/universities" class="btn btn-primary">
+                            View All Universities <i class="fas fa-arrow-right"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    {% else %}
+    <div class="row">
+        <div class="col-lg-8 mx-auto">
+            <div class="card text-center py-5">
+                <div class="card-body">
+                    <i class="fas fa-inbox fa-5x text-muted mb-3" style="opacity: 0.3;"></i>
+                    <h5 class="card-title">No Universities Yet</h5>
+                    <p class="card-text text-muted">Create your first university to get started</p>
+                    <a href="/create-university" class="btn btn-primary btn-lg">
+                        <i class="fas fa-plus"></i> Create University
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+    {% endif %}
+</div>
+{% endblock %}
